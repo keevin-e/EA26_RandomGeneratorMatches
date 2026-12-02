@@ -1,6 +1,6 @@
 // Interfaz del sorteo: render, eventos y localStorage. La lógica vive en sorteo.js.
 import {
-  Sorteador, SinEquiposError, AJUSTES_INICIALES, ESTRELLAS_DISPONIBLES, SELECCION, separarLiga,
+  Sorteador, SinEquiposError, AJUSTES_INICIALES, ESTRELLAS_DISPONIBLES, SELECCION, separarLiga, nombreVisible,
 } from "./sorteo.js";
 
 const CLAVE = "fc26-sorteo-v1";
@@ -47,7 +47,8 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
 
   const nombreJugador = (i) => estado.jugadores[i]?.trim() || `Jugador ${i + 1}`;
 
-  function iniciales({ nombre, liga }) {
+  function iniciales({ nombre, liga, codigo }) {
+    if (codigo) return codigo;
     if (liga === SELECCION) return nombre.replace(/[^A-Za-zÀ-ÿ]/g, "").slice(0, 3).toUpperCase();
     const palabras = nombre.split(/[\s-]+/).filter((p) => p && !SIN_INICIAL.has(p.toLowerCase()) && !/^\d/.test(p));
     if (palabras.length <= 1) return (palabras[0] || nombre).slice(0, 3).toUpperCase();
@@ -133,7 +134,8 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
     const lista = $("#lista-historial");
     lista.innerHTML = estado.partidos.map((p) => {
       const lado = (i) => {
-        const [liga, nombre] = separarLiga(p.equipos[i][0]);
+        const liga = separarLiga(p.equipos[i][0])[0];
+        const nombre = nombreVisible(p.equipos[i][0]);
         return `<span class="lado"><span class="quien">${esc(p.jugadores[i])}</span>
           <span class="que" title="${esc(ligaEquipo(liga))}">${esc(nombre)}</span><span class="num">${p.equipos[i][1]}</span></span>`;
       };

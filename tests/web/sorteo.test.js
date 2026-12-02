@@ -3,7 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   Sorteador, SinEquiposError, calcularEstrellas, separarLiga, generadorConSemilla, AJUSTES_INICIALES,
+  SELECCIONES, nombreVisible,
 } from "../../web/sorteo.js";
+import { readFileSync } from "node:fs";
 
 const crear = (equipos, ajustes = {}, semilla = 1234) =>
   new Sorteador(equipos, { partidosSinRepetir: 0, ...ajustes }, generadorConSemilla(semilla));
@@ -132,4 +134,19 @@ test("el historial se vacía al desactivarlo", () => {
   s.ajustes.partidosSinRepetir = 0;
   s.sortearPartido(JUGADORES);
   assert.equal(s.historial.length, 0);
+});
+
+test("las selecciones se muestran en español con su código FIFA", () => {
+  assert.equal(nombreVisible("Germany"), "Alemania");
+  assert.equal(nombreVisible("Premier League Arsenal"), "Arsenal");
+  assert.equal(nombreVisible("Atlantis"), "Atlantis");
+  const s = crear({ "Spain": 85, "La Liga Real Madrid": 85 });
+  assert.deepEqual([s.ficha("Spain").nombre, s.ficha("Spain").codigo], ["España", "ESP"]);
+  assert.equal(s.ficha("La Liga Real Madrid").codigo, undefined);
+});
+
+test("todas las selecciones de los datos tienen traducción", () => {
+  const equipos = JSON.parse(readFileSync(new URL("../../web/equipos.json", import.meta.url), "utf-8"));
+  const faltan = Object.keys(equipos).filter((n) => separarLiga(n)[0] === "Selección" && !SELECCIONES[n]);
+  assert.deepEqual(faltan, []);
 });

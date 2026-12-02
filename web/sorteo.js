@@ -11,6 +11,36 @@ export const SELECCION = "Selección";
 export const ESCALA_ESTRELLAS = [[82, 5], [78, 4.5], [74, 4], [70, 3.5], [66, 3], [0, 2.5]];
 export const ESTRELLAS_DISPONIBLES = ESCALA_ESTRELLAS.map(([, e]) => e).sort((a, b) => a - b);
 
+// Selecciones: nombre en all_random.json -> [nombre en español, código FIFA]. Las que falten se muestran tal cual.
+export const SELECCIONES = {
+  "Algeria": ["Argelia", "ALG"], "Argentina": ["Argentina", "ARG"], "Australia": ["Australia", "AUS"],
+  "Austria": ["Austria", "AUT"], "Belgium": ["Bélgica", "BEL"], "Bosnia and Herzegovina": ["Bosnia y Herzegovina", "BIH"],
+  "Brazil": ["Brasil", "BRA"], "Canada": ["Canadá", "CAN"], "Cape Verde": ["Cabo Verde", "CPV"],
+  "Colombia": ["Colombia", "COL"], "Croatia": ["Croacia", "CRO"], "Curaçao": ["Curazao", "CUW"],
+  "Czechia": ["Chequia", "CZE"], "DR Congo": ["RD del Congo", "COD"], "Denmark": ["Dinamarca", "DEN"],
+  "Ecuador": ["Ecuador", "ECU"], "Egypt": ["Egipto", "EGY"], "England": ["Inglaterra", "ENG"],
+  "Finland": ["Finlandia", "FIN"], "France": ["Francia", "FRA"], "Germany": ["Alemania", "GER"],
+  "Ghana": ["Ghana", "GHA"], "Haiti": ["Haití", "HAI"], "Hungary": ["Hungría", "HUN"],
+  "Iceland": ["Islandia", "ISL"], "Iran": ["Irán", "IRN"], "Iraq": ["Irak", "IRQ"], "Italy": ["Italia", "ITA"],
+  "Ivory Coast": ["Costa de Marfil", "CIV"], "Japan": ["Japón", "JPN"], "Jordan": ["Jordania", "JOR"],
+  "Mexico": ["México", "MEX"], "Morocco": ["Marruecos", "MAR"], "Netherlands": ["Países Bajos", "NED"],
+  "New Zealand": ["Nueva Zelanda", "NZL"], "Northern Ireland": ["Irlanda del Norte", "NIR"],
+  "Norway": ["Noruega", "NOR"], "Panama": ["Panamá", "PAN"], "Paraguay": ["Paraguay", "PAR"],
+  "Poland": ["Polonia", "POL"], "Portugal": ["Portugal", "POR"], "Qatar": ["Catar", "QAT"],
+  "Republic of Ireland": ["Irlanda", "IRL"], "Romania": ["Rumania", "ROU"], "Saudi Arabia": ["Arabia Saudita", "KSA"],
+  "Scotland": ["Escocia", "SCO"], "Senegal": ["Senegal", "SEN"], "South Africa": ["Sudáfrica", "RSA"],
+  "South Korea": ["Corea del Sur", "KOR"], "Spain": ["España", "ESP"], "Sweden": ["Suecia", "SWE"],
+  "Switzerland": ["Suiza", "SUI"], "Tunisia": ["Túnez", "TUN"], "Turkey": ["Turquía", "TUR"],
+  "Ukraine": ["Ucrania", "UKR"], "United States": ["Estados Unidos", "USA"], "Uruguay": ["Uruguay", "URU"],
+  "Uzbekistan": ["Uzbekistán", "UZB"], "Wales": ["Gales", "WAL"],
+};
+
+/** Nombre para mostrar: sin prefijo de liga y, en las selecciones, en español. */
+export function nombreVisible(nombre) {
+  const [liga, corto] = separarLiga(nombre);
+  return liga === SELECCION ? SELECCIONES[corto]?.[0] ?? corto : corto;
+}
+
 export const AJUSTES_INICIALES = Object.freeze({
   ligas: [],                 // vacío = todas
   estrellasMin: ESTRELLAS_DISPONIBLES[0],
@@ -114,7 +144,8 @@ export class Sorteador {
   ficha(nombre) {
     const [liga, corto] = separarLiga(nombre);
     const rating = this.equipos[nombre];
-    return { id: nombre, nombre: corto, liga, rating, estrellas: calcularEstrellas(rating) };
+    const codigo = liga === SELECCION ? SELECCIONES[corto]?.[1] : undefined;
+    return { id: nombre, nombre: nombreVisible(nombre), codigo, liga, rating, estrellas: calcularEstrellas(rating) };
   }
 
   /**
