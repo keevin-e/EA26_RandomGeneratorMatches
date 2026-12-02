@@ -111,7 +111,7 @@ export class Sorteador {
     this.historial = tope ? [...this.historial, ...nombres].slice(-tope) : [];
   }
 
-  _equipo(nombre) {
+  ficha(nombre) {
     const [liga, corto] = separarLiga(nombre);
     const rating = this.equipos[nombre];
     return { id: nombre, nombre: corto, liga, rating, estrellas: calcularEstrellas(rating) };
@@ -141,7 +141,7 @@ export class Sorteador {
     const orden = this.aleatorio() < 0.5 ? [0, 1] : [1, 0];
     return {
       jugadores: orden.map((i) => jugadores[i]),
-      equipos: [this._equipo(primero), this._equipo(rival.nombre)],
+      equipos: [this.ficha(primero), this.ficha(rival.nombre)],
       ajustado: rival.ajustado,
     };
   }
@@ -154,7 +154,7 @@ export class Sorteador {
     }
     const elegido = this.elegirRival(this.equipos[rival], this._noRecientes(disponibles), disponibles);
     this._registrar(elegido.nombre);
-    return { equipo: this._equipo(elegido.nombre), ajustado: elegido.ajustado };
+    return { equipo: this.ficha(elegido.nombre), ajustado: elegido.ajustado };
   }
 }
 

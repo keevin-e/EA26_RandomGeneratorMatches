@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteo FC 26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+</svg>
+
+<header class="barra">
+  <div class="marca">Sorteo FC 26</div>
+  <p class="meta" id="conteo" aria-live="polite">Cargando equipos</p>
+  <a class="ir-ajustes" href="#ajustes"><svg class="ic"><use href="#i-sliders"/></svg>Ajustes</a>
+</header>
+
+<main class="app">
+  <section class="principal" aria-labelledby="titulo-partido">
+    <h1 id="titulo-partido" class="sr">Partido sorteado</h1>
+
+    <div class="cancha" id="cancha">
+      <article class="cromo" data-lado="0"></article>
+      <div class="centro" aria-hidden="true"><span>vs</span></div>
+      <article class="cromo" data-lado="1"></article>
+    </div>
+
+    <div class="estado">
+      <p class="diferencia" id="diferencia" aria-live="polite"></p>
+      <p class="aviso" id="aviso" hidden><svg class="ic"><use href="#i-alert"/></svg><span></span></p>
+    </div>
+
+    <div class="acciones">
+      <button class="btn primario" id="sortear" type="button">
+        <svg class="ic"><use href="#i-shuffle"/></svg>Sortear partido<kbd>Espacio</kbd>
+      </button>
+    </div>
+
+    <div class="jugadores" role="group" aria-label="Jugadores">
+      <label class="campo"><span>Jugador 1</span><input id="jugador-1" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+      <label class="campo"><span>Jugador 2</span><input id="jugador-2" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+    </div>
+
+    <section class="historial" aria-labelledby="titulo-historial">
+      <div class="cabeza">
+        <h2 id="titulo-historial">Últimos partidos</h2>
+        <button class="enlace" id="borrar-historial" type="button">Borrar</button>
+      </div>
+      <ol id="lista-historial"></ol>
+      <p class="vacio" id="historial-vacio">Los partidos que sortees aparecen aquí</p>
+    </section>
+  </section>
+
+  <aside class="ajustes" id="ajustes" aria-labelledby="titulo-ajustes">
+    <div class="cabeza">
+      <h2 id="titulo-ajustes">Ajustes</h2>
+      <button class="enlace" id="restablecer" type="button"><svg class="ic"><use href="#i-reset"/></svg>Restablecer</button>
+    </div>
+
+    <fieldset>
+      <legend>Ligas</legend>
+      <div class="segmentos" role="group" aria-label="Atajos de ligas">
+        <button type="button" data-atajo="todas">Todas</button>
+        <button type="button" data-atajo="clubes">Clubes</button>
+        <button type="button" data-atajo="selecciones">Selecciones</button>
+      </div>
+      <div class="chips" id="ligas"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Estrellas</legend>
+      <div class="rango">
+        <label class="campo"><span>Desde</span><select id="estrellas-min"></select></label>
+        <label class="campo"><span>Hasta</span><select id="estrellas-max"></select></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="opciones">
+      <legend class="sr">Modos</legend>
+      <label class="interruptor">
+        <input type="checkbox" id="modo-elite" role="switch">
+        <span class="texto"><b>Modo Elite</b><small>Solo equipos con rating 80 o más</small></span>
+        <span class="pista" aria-hidden="true"></span>
+      </label>
+      <label class="interruptor">
+        <input type="checkbox" id="por-nivel" role="switch">
+        <span class="texto"><b>Sorteo por nivel</b><small>Cada nivel de estrellas tiene la misma probabilidad</small></span>
+        <span class="pista" aria-hidden="true"></span>
+      </label>
+    </fieldset>
+
+    <fieldset class="opciones">
+      <legend class="sr">Límites</legend>
+      <div class="paso">
+        <span class="texto"><b>Diferencia máxima</b><small>Puntos de rating entre los dos equipos</small></span>
+        <div class="contador" data-ajuste="maxDiferencia" data-min="0" data-max="20">
+          <button type="button" data-delta="-1" aria-label="Menos diferencia"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <output id="max-diferencia"></output>
+          <button type="button" data-delta="1" aria-label="Más diferencia"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="paso">
+        <span class="texto"><b>Sin repetir</b><small>Partidos recientes cuyos equipos no se repiten; 0 lo desactiva</small></span>
+        <div class="contador" data-ajuste="partidosSinRepetir" data-min="0" data-max="20">
+          <button type="button" data-delta="-1" aria-label="Menos partidos"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <output id="sin-repetir"></output>
+          <button type="button" data-delta="1" aria-label="Más partidos"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+    </fieldset>
+  </aside>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
