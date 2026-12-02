@@ -1,0 +1,9 @@
+{
+  "name": "fc26-sorteo-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test 'tests/web/*.test.js'",
+    "datos": "python3 scripts/construir_web.py"
+  }
+}

@@ -1,6 +1,6 @@
-# FC 25 Random Club ⚽️
+# FC 26 Random Club ⚽️
 
-Programa de terminal que sortea partidos equilibrados de EA Sports FC entre dos jugadores. Elige dos equipos (clubes o selecciones) con un rating parecido y se los asigna al azar a cada jugador.
+Sortea partidos equilibrados de EA Sports FC entre dos jugadores: elige dos equipos (clubes o selecciones) con un rating parecido y se los asigna al azar a cada jugador. Se usa desde una página web ([web/](web)) o desde la terminal ([main.py](main.py)); las dos comparten los datos y las reglas del sorteo.
 
 ## Características
 
@@ -8,10 +8,46 @@ Programa de terminal que sortea partidos equilibrados de EA Sports FC entre dos 
 - **Clubes y selecciones**: Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Liga Argentina, MLS y las selecciones nacionales, incluidas las 48 del Mundial 2026.
 - **Estrellas**: el rating se convierte en estrellas al estilo de EA FC (de 2.5★ a 5★).
 - **Filtros**: por liga (o solo clubes / solo selecciones) y por rango de estrellas.
-- **Modo Elite**: solo equipos con rating 80 o más.
+- **Modo Elite**: solo equipos con rating 80 o más. En la web ese mínimo se cambia en Ajustes (Rating Elite, de 60 a 90).
 - **Sorteo por nivel**: cada nivel de estrellas tiene la misma probabilidad, para que no dominen los niveles con más equipos.
 - **Sin repeticiones**: evita repetir equipos usados en los últimos partidos (3 por defecto).
 - **Re-sorteo**: cambia el equipo de un jugador sin tocar el del rival.
+
+## Versión web
+
+La página está en [web/](web): HTML, CSS y JavaScript sin compilación ni servidor propio. Muestra los dos equipos enfrentados, permite cambiar el equipo de un jugador y tiene todos los ajustes del menú de consola. Los nombres, los ajustes y el historial se guardan en el navegador (`localStorage`), por dispositivo.
+
+Para abrirla en tu computadora (necesita un servidor local, porque carga `equipos.json`):
+
+```bash
+python3 -m http.server -d web 8000   # y abre http://localhost:8000
+```
+
+Atajo: **Espacio** sortea un partido nuevo.
+
+| Archivo | Descripción |
+|---|---|
+| [web/sorteo.js](web/sorteo.js) | Lógica del sorteo (equivalente a `GestorEquipos` de `main.py`) |
+| [web/app.js](web/app.js) | Interfaz: eventos, render y almacenamiento |
+| [web/estilos.css](web/estilos.css) | Estilos |
+| [web/equipos.json](web/equipos.json) | Copia de `all_random.json`, generada por `scripts/construir_web.py` |
+
+### Escudos
+
+La web no usa imágenes: cada equipo lleva un escudo propio dibujado en SVG ([web/escudo.js](web/escudo.js)). Las selecciones usan los colores y el diseño de su bandera (`BANDERAS`) y los clubes sus colores reales (`CLUBES`). Un club nuevo que no esté en `CLUBES` sale con un diseño elegido por su nombre y el color de su liga; las pruebas avisan si falta alguno.
+
+`escudos_originales/` y `scripts/escudos.py` quedan como herramienta aparte para preparar imágenes, pero la web ya no las carga.
+
+### Publicación
+
+- **GitHub Pages**: [.github/workflows/pages.yml](.github/workflows/pages.yml) prueba y publica `web/` en cada push a `main` que toque la web. Hay que activarlo una vez en *Settings → Pages → Source: GitHub Actions*.
+- **Artefacto de Claude**: se publica la carpeta `web/` (index.html, estilos.css, app.js, sorteo.js, escudo.js y equipos.json) como versión nueva del artefacto.
+
+### Pruebas de la web
+
+```bash
+npm test   # node --test, requiere Node 20 o superior
+```
 
 ## Requisitos
 
@@ -80,7 +116,9 @@ Puedes editar el archivo a mano para agregar, quitar o ajustar equipos.
 
 [importar_sofifa.py](importar_sofifa.py) lee páginas de SoFIFA guardadas desde el navegador:
 
-1. Abre en el navegador las listas de equipos de SoFIFA y guarda cada página con **Cmd+S** ("Página web, solo HTML") en la carpeta [sofifa_html/](sofifa_html). Las páginas de selecciones deben llevar `selecciones` en el nombre del archivo.
+1. Abre en el navegador las listas de equipos de SoFIFA de [urls.json](urls.json) (por ejemplo `https://sofifa.com/teams?lg=13` para la Premier League) y guarda cada página con **Cmd+S** ("Página web, solo HTML") en la carpeta [sofifa_html/](sofifa_html). Las páginas de selecciones deben llevar `selecciones` en el nombre del archivo.
+
+   > Usa las páginas `/teams?lg=…`, no las de la liga (`/league/13`): esas muestran la clasificación y no traen ratings. El importador avisa si guardaste una de esas.
 2. Ejecuta:
 
 ```bash
@@ -96,15 +134,26 @@ python importar_sofifa.py --eliminar-ausentes     # quita clubes que ya no está
 
 ```bash
 python actualizar_selecciones.py            # vista previa
-python actualizar_selecciones.py --aplicar  # guarda los cambios
+python actualizar_selecciones.py --aplicar  # guarda los cambios (crea all_random.json.bak)
 ```
+
+### Llevar los cambios a la web
+
+Después de cualquier cambio en `all_random.json`:
+
+```bash
+python3 scripts/construir_web.py   # valida el archivo y lo copia a web/equipos.json
+```
+
+> `importar_sofifa.py` también actualiza las selecciones, con su rating de FC 26. Usa solo uno de los dos scripts para las selecciones: cada uno sobrescribe los cambios del otro.
 
 > Si una selección no coincide con el nombre de la FIFA, agrega el alias en `ALIAS_FIFA`.
 
 ## Pruebas
 
 ```bash
-python -m unittest discover -s tests
+python -m unittest discover -s tests   # terminal e importadores
+npm test                               # web
 ```
 
 ## Crear el ejecutable
@@ -120,9 +169,12 @@ El ejecutable queda en `dist/main`. Si junto al ejecutable hay un archivo `all_r
 
 | Archivo | Descripción |
 |---|---|
-| [main.py](main.py) | Programa principal (menú y sorteo de partidos) |
+| [web/](web) | Versión web |
+| [main.py](main.py) | Versión de terminal (menú y sorteo de partidos) |
 | [all_random.json](all_random.json) | Equipos y ratings |
 | [importar_sofifa.py](importar_sofifa.py) | Importa ratings desde páginas de SoFIFA guardadas |
 | [actualizar_selecciones.py](actualizar_selecciones.py) | Actualiza las selecciones con el ranking FIFA |
+| [scripts/construir_web.py](scripts/construir_web.py) | Copia los equipos a la web |
 | [main.spec](main.spec) | Configuración de PyInstaller |
-| [tests/](tests) | Pruebas unitarias |
+| [tests/](tests) | Pruebas unitarias (Python) y de la web (`tests/web/`) |
+| [docs/PLAN_UI.md](docs/PLAN_UI.md) | Plan de la versión web |

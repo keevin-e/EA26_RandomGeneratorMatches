@@ -4,10 +4,14 @@ Actualiza el rating de las selecciones de all_random.json usando el ranking FIFA
 
 Uso:
     python actualizar_selecciones.py            # muestra los cambios sin guardar
-    python actualizar_selecciones.py --aplicar  # guarda los cambios en el JSON
+    python actualizar_selecciones.py --aplicar  # guarda los cambios en el JSON (crea una copia .bak antes)
+
+Ojo: importar_sofifa.py también actualiza las selecciones (con el rating de FC 26).
+Usa solo uno de los dos para las selecciones, porque cada uno sobrescribe al otro.
 """
 import argparse
 import json
+import shutil
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -116,9 +120,12 @@ def main() -> None:
     if args.aplicar:
         for nombre, (_, nuevo, _) in cambios.items():
             equipos[nombre] = nuevo
+        copia = args.archivo.with_suffix(args.archivo.suffix + ".bak")
+        shutil.copy2(args.archivo, copia)
         with open(args.archivo, "w", encoding="utf-8") as f:
             json.dump(equipos, f, ensure_ascii=False, indent=4)
-        console.print(f"[bold green]{len(cambios)} selecciones actualizadas en {args.archivo}[/bold green]")
+        console.print(f"[bold green]{len(cambios)} selecciones actualizadas en {args.archivo} "
+                      f"(copia anterior en {copia.name})[/bold green]")
     else:
         console.print("[dim]Vista previa: ejecuta con --aplicar para guardar los cambios.[/dim]")
 

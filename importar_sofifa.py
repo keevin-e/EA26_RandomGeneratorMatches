@@ -2,8 +2,10 @@
 """
 Actualiza all_random.json con los ratings de páginas de equipos de SoFIFA guardadas desde el navegador.
 
-1. Abre en el navegador las listas de equipos de SoFIFA (versión FC 26) y guarda cada página
-   con Cmd+S ("Página web, solo HTML") dentro de la carpeta sofifa_html/.
+1. Abre en el navegador las listas de equipos de SoFIFA (versión FC 26), por ejemplo
+   https://sofifa.com/teams?lg=13 (ver urls.json), y guarda cada página con Cmd+S
+   ("Página web, solo HTML") dentro de la carpeta sofifa_html/.
+   Las páginas de clasificación (https://sofifa.com/league/13) no traen ratings.
    Guarda las páginas de selecciones con "selecciones" en el nombre del archivo.
 2. Ejecuta:
     python importar_sofifa.py            # vista previa, no cambia nada
@@ -74,15 +76,29 @@ def _entero(celda) -> Optional[int]:
     return int(coincidencia.group()) if coincidencia else None
 
 
-def _es_pagina_de_selecciones(html: str, archivo: Path) -> bool:
-    """Detecta páginas de selecciones por su URL de origen o por el nombre del archivo."""
-    if re.search(r"selecci|nacional|national", archivo.name, re.I):
-        return True
+def _url_de_origen(html: str) -> str:
+    """URL desde la que el navegador guardó la página, o '' si no se encuentra."""
     origen = re.search(
         r'(?:saved from url=\(\d+\)|rel="canonical"[^>]*href=|property="og:url"[^>]*content=)"?([^"\s>]+)',
         html,
     )
-    return bool(origen and "type=national" in origen.group(1))
+    return origen.group(1) if origen else ""
+
+
+def _es_pagina_de_selecciones(html: str, archivo: Path) -> bool:
+    """Detecta páginas de selecciones por su URL de origen o por el nombre del archivo."""
+    if re.search(r"selecci|nacional|national", archivo.name, re.I):
+        return True
+    return "type=national" in _url_de_origen(html)
+
+
+def _aviso_sin_equipos(html: str, archivo: Path) -> str:
+    """Explica por qué una página no tiene equipos; la causa típica es guardar la clasificación de la liga."""
+    clasificacion = re.search(r"/league/(\d+)", _url_de_origen(html))
+    if clasificacion:
+        return (f"{archivo.name}: es la clasificación de la liga y no trae ratings; "
+                f"guarda https://sofifa.com/teams?lg={clasificacion.group(1)} en su lugar")
+    return f"{archivo.name}: no se encontró ninguna tabla de equipos"
 
 
 def _liga_de_fila(fila) -> Tuple[Optional[int], str]:
@@ -136,10 +152,11 @@ def leer_html(html: str, archivo: Path = Path("pagina.html")) -> Tuple[List[Equi
 def leer_archivos(rutas: Iterable[Path]) -> Tuple[Dict[str, EquipoSofifa], List[str]]:
     equipos, avisos = {}, []
     for ruta in rutas:
-        encontrados, avisos_archivo = leer_html(ruta.read_text(encoding="utf-8", errors="replace"), ruta)
+        html = ruta.read_text(encoding="utf-8", errors="replace")
+        encontrados, avisos_archivo = leer_html(html, ruta)
         avisos += avisos_archivo
         if not encontrados and not avisos_archivo:
-            avisos.append(f"{ruta.name}: no se encontró ninguna tabla de equipos")
+            avisos.append(_aviso_sin_equipos(html, ruta))
         for equipo in encontrados:
             equipos[equipo.clave] = equipo
     return equipos, avisos

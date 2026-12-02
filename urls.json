@@ -1,9 +1,10 @@
 {
-    "bundesliga":"https://sofifa.com/league/19/250034",
-    "argentina":"https://sofifa.com/league/353",
-    "mls":"https://sofifa.com/league/39",
-    "premier_league":"https://sofifa.com/league/13",
-    "serie_a":"https://sofifa.com/league/31",
-    "liga_espanola":"https://sofifa.com/league/53",
-    "ligue_one":"https://sofifa.com/league/16"
+    "premier_league": "https://sofifa.com/teams?lg=13",
+    "liga_espanola": "https://sofifa.com/teams?lg=53",
+    "serie_a": "https://sofifa.com/teams?lg=31",
+    "bundesliga": "https://sofifa.com/teams?lg=19",
+    "ligue_one": "https://sofifa.com/teams?lg=16",
+    "argentina": "https://sofifa.com/teams?lg=353",
+    "mls": "https://sofifa.com/teams?lg=39",
+    "selecciones": "https://sofifa.com/teams?type=national"
 }
