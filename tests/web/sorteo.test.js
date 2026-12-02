@@ -125,6 +125,16 @@ test("filtros por liga, estrellas y Modo Elite", () => {
   assert.throws(() => s.sortearPartido(JUGADORES), SinEquiposError);
 });
 
+test("el rating del Modo Elite es configurable", () => {
+  const s = crear({ "Serie A A": 76, "Serie A B": 78, "Serie A C": 82, "Serie A D": 84 }, { modoElite: true });
+  assert.equal(s.ajustes.ratingElite, 80);
+  assert.deepEqual(s.equiposDisponibles().sort(), ["Serie A C", "Serie A D"]);
+  s.ajustes.ratingElite = 77;
+  assert.deepEqual(s.equiposDisponibles().sort(), ["Serie A B", "Serie A C", "Serie A D"]);
+  s.ajustes.ratingElite = 84;
+  assert.deepEqual(s.equiposDisponibles(), ["Serie A D"]);
+});
+
 test("el historial se vacía al desactivarlo", () => {
   const s = crear(ochoIguales(), { partidosSinRepetir: 2 });
   s.sortearPartido(JUGADORES);

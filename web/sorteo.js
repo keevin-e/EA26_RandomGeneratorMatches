@@ -1,7 +1,7 @@
 // Lógica del sorteo de partidos: port de GestorEquipos (main.py), sin DOM.
 // El generador aleatorio se inyecta para que las pruebas sean deterministas.
 
-export const RATING_ELITE_MIN = 80;
+export const RATING_ELITE_MIN = 80; // valor inicial del rating mínimo del Modo Elite
 export const PREFIJOS_LIGAS = [
   "Premier League", "La Liga", "Serie A", "Bundesliga",
   "Ligue 1", "Liga Argentina", "MLS",
@@ -46,6 +46,7 @@ export const AJUSTES_INICIALES = Object.freeze({
   estrellasMin: ESTRELLAS_DISPONIBLES[0],
   estrellasMax: ESTRELLAS_DISPONIBLES[ESTRELLAS_DISPONIBLES.length - 1],
   modoElite: false,
+  ratingElite: RATING_ELITE_MIN, // rating mínimo que cuenta como elite
   sorteoPorNivel: true,
   maxDiferencia: 2,
   partidosSinRepetir: 3,
@@ -91,9 +92,9 @@ export class Sorteador {
   }
 
   cumpleFiltros(nombre) {
-    const { modoElite, ligas, estrellasMin, estrellasMax } = this.ajustes;
+    const { modoElite, ratingElite, ligas, estrellasMin, estrellasMax } = this.ajustes;
     const rating = this.equipos[nombre];
-    if (modoElite && rating < RATING_ELITE_MIN) return false;
+    if (modoElite && rating < ratingElite) return false;
     if (ligas.length && !ligas.includes(separarLiga(nombre)[0])) return false;
     const estrellas = calcularEstrellas(rating);
     return estrellasMin <= estrellas && estrellas <= estrellasMax;

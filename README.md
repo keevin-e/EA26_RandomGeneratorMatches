@@ -8,7 +8,7 @@ Sortea partidos equilibrados de EA Sports FC entre dos jugadores: elige dos equi
 - **Clubes y selecciones**: Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Liga Argentina, MLS y las selecciones nacionales, incluidas las 48 del Mundial 2026.
 - **Estrellas**: el rating se convierte en estrellas al estilo de EA FC (de 2.5★ a 5★).
 - **Filtros**: por liga (o solo clubes / solo selecciones) y por rango de estrellas.
-- **Modo Elite**: solo equipos con rating 80 o más.
+- **Modo Elite**: solo equipos con rating 80 o más. En la web ese mínimo se cambia en Ajustes (Rating Elite, de 60 a 90).
 - **Sorteo por nivel**: cada nivel de estrellas tiene la misma probabilidad, para que no dominen los niveles con más equipos.
 - **Sin repeticiones**: evita repetir equipos usados en los últimos partidos (3 por defecto).
 - **Re-sorteo**: cambia el equipo de un jugador sin tocar el del rival.

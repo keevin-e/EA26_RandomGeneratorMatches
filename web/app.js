@@ -155,6 +155,7 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
     $("#estrellas-min").value = a.estrellasMin;
     $("#estrellas-max").value = a.estrellasMax;
     $("#modo-elite").checked = a.modoElite;
+    $("#elite-texto").textContent = a.ratingElite;
     $("#por-nivel").checked = a.sorteoPorNivel;
     document.querySelectorAll(".contador").forEach((c) => {
       const valor = a[c.dataset.ajuste];

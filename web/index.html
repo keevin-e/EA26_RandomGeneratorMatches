@@ -94,7 +94,7 @@
       <legend class="sr">Modos</legend>
       <label class="interruptor">
         <input type="checkbox" id="modo-elite" role="switch">
-        <span class="texto"><b>Modo Elite</b><small>Solo equipos con rating 80 o más</small></span>
+        <span class="texto"><b>Modo Elite</b><small>Solo equipos con rating <span id="elite-texto">80</span> o más</small></span>
         <span class="pista" aria-hidden="true"></span>
       </label>
       <label class="interruptor">
@@ -106,6 +106,14 @@
 
     <fieldset class="opciones">
       <legend class="sr">Límites</legend>
+      <div class="paso">
+        <span class="texto"><b>Rating Elite</b><small>Desde qué rating un equipo cuenta como elite</small></span>
+        <div class="contador" data-ajuste="ratingElite" data-min="60" data-max="90">
+          <button type="button" data-delta="-1" aria-label="Bajar rating elite"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <output id="rating-elite"></output>
+          <button type="button" data-delta="1" aria-label="Subir rating elite"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
       <div class="paso">
         <span class="texto"><b>Diferencia máxima</b><small>Puntos de rating entre los dos equipos</small></span>
         <div class="contador" data-ajuste="maxDiferencia" data-min="0" data-max="20">
