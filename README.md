@@ -32,26 +32,16 @@ Atajo: **Espacio** sortea un partido nuevo.
 | [web/estilos.css](web/estilos.css) | Estilos |
 | [web/equipos.json](web/equipos.json) | Copia de `all_random.json`, generada por `scripts/construir_web.py` |
 
-### Escudos y colores
+### Escudos
 
-Los escudos salen de la carpeta `escudos_originales/`: una imagen por equipo, con el mismo nombre que en `all_random.json` (`Premier League Arsenal.png`, `Spain.png`…). Para agregar o cambiar uno, pon la imagen ahí y ejecuta:
+La web no usa imágenes: cada equipo lleva un escudo propio dibujado en SVG ([web/escudo.js](web/escudo.js)). Las selecciones usan los colores y el diseño de su bandera (`BANDERAS`) y los clubes sus colores reales (`CLUBES`). Un club nuevo que no esté en `CLUBES` sale con un diseño elegido por su nombre y el color de su liga; las pruebas avisan si falta alguno.
 
-```bash
-python scripts/escudos.py            # vista previa: qué equipos tienen escudo
-python scripts/escudos.py --aplicar  # recorta los escudos a 120 px y calcula sus colores
-```
-
-Genera dos cosas:
-
-- `web/escudos/`: cada escudo recortado y centrado, con su `indice.json`.
-- `web/colores.json`: los dos colores principales de cada escudo. Los equipos sin imagen llevan un escudo genérico con sus iniciales pintado con esos colores (o con el color de su liga).
-
-Las dos carpetas (`escudos_originales/` y `web/escudos/`) se versionan, así que GitHub Pages y el artefacto de Claude muestran los escudos reales. Los escudos son marcas de cada club: tenlo en cuenta si compartes el repositorio o la página.
+`escudos_originales/` y `scripts/escudos.py` quedan como herramienta aparte para preparar imágenes, pero la web ya no las carga.
 
 ### Publicación
 
 - **GitHub Pages**: [.github/workflows/pages.yml](.github/workflows/pages.yml) prueba y publica `web/` en cada push a `main` que toque la web. Hay que activarlo una vez en *Settings → Pages → Source: GitHub Actions*.
-- **Artefacto de Claude**: se publica la carpeta `web/` (index.html, estilos.css, app.js, sorteo.js, equipos.json, colores.json y escudos/) como versión nueva del artefacto.
+- **Artefacto de Claude**: se publica la carpeta `web/` (index.html, estilos.css, app.js, sorteo.js, escudo.js y equipos.json) como versión nueva del artefacto.
 
 ### Pruebas de la web
 

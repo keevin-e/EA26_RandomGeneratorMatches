@@ -1,5 +1,5 @@
-// Escudo genérico (SVG) para los equipos sin imagen: selecciones con su bandera y clubes con
-// un diseño propio derivado de su nombre. Sin DOM: devuelve texto SVG.
+// Escudos propios (SVG): selecciones con su bandera y clubes con sus colores reales.
+// Sin DOM: devuelve texto SVG.
 
 const ANCHO = 72;
 const ALTO = 84;
@@ -69,9 +69,65 @@ export const BANDERAS = {
   "Wales": ["h2", ["#ffffff", "#00b140"]],
 };
 
-// Colores de los clubes sin imagen (los demás salen de su escudo, en colores.json):
-// [diseño o null para elegirlo por nombre, colores].
+// Escudo de cada club, con sus colores reales: [diseño o null para elegirlo por nombre, colores].
 export const CLUBES = {
+  "Bundesliga Bayer 04 Leverkusen": ["h2", ["#e32221", "#1a1a1a"]],
+  "Bundesliga Borussia Dortmund": ["banda", ["#fde100", "#1a1a1a"]],
+  "Bundesliga Borussia Mönchengladbach": ["v3", ["#1a1a1a", "#ffffff", "#00a650"]],
+  "Bundesliga Eintracht Frankfurt": ["diag", ["#1a1a1a", "#e1000f"]],
+  "Bundesliga FC Bayern München": ["cuartos", ["#dc052d", "#0066b2", "#ffffff"]],
+  "Bundesliga RB Leipzig": ["disco", ["#ffffff", "#dd0741"]],
+  "Bundesliga SC Freiburg": ["v2", ["#e2001a", "#1a1a1a"]],
+  "Bundesliga SV Werder Bremen": ["rombo", ["#1d9053", "#ffffff", "#1d9053"]],
+  "Bundesliga TSG 1899 Hoffenheim": ["liso", ["#1961b5", "#ffffff"]],
+  "Bundesliga VfB Stuttgart": ["banda", ["#ffffff", "#e32219"]],
+  "Bundesliga VfL Wolfsburg": ["h2", ["#65b32e", "#ffffff"]],
+  "La Liga Athletic Club": ["rayas", ["#ffffff", "#ee2523"]],
+  "La Liga Atlético Madrid": ["rayas", ["#cb3524", "#ffffff"]],
+  "La Liga CA Osasuna": ["h2", ["#d91a21", "#0a346f"]],
+  "La Liga FC Barcelona": ["rayas", ["#a50044", "#004d98"]],
+  "La Liga Getafe CF": ["liso", ["#005999", "#ffffff"]],
+  "La Liga Girona FC": ["v2", ["#cd2534", "#ffffff"]],
+  "La Liga RC Celta": ["cruzc", ["#8ac3ee", "#e2001a"]],
+  "La Liga RCD Mallorca": ["h2", ["#e20613", "#1a1a1a"]],
+  "La Liga Rayo Vallecano": ["diag", ["#ffffff", "#e53027"]],
+  "La Liga Real Betis Balompié": ["rayas", ["#ffffff", "#00954c"]],
+  "La Liga Real Madrid": ["liso", ["#ffffff", "#febe10"]],
+  "La Liga Real Sociedad": ["rayas", ["#0067b1", "#ffffff"]],
+  "La Liga Valencia CF": ["banda", ["#ffffff", "#1a1a1a", "#ee8707"]],
+  "La Liga Villarreal CF": ["liso", ["#ffe667", "#005187"]],
+  "Ligue 1 AS Monaco": ["h2", ["#e7212b", "#ffffff"]],
+  "Ligue 1 Lille OSC": ["h2", ["#e01e13", "#20325f"]],
+  "Ligue 1 Olympique Lyonnais": ["banda", ["#ffffff", "#da0812", "#1c3f94"]],
+  "Ligue 1 Olympique de Marseille": ["liso", ["#ffffff", "#2faee0"]],
+  "Ligue 1 Paris Saint-Germain": ["v3", ["#004170", "#da291c", "#004170"]],
+  "Ligue 1 RC Lens": ["h2", ["#ffe500", "#e30613"]],
+  "Ligue 1 Stade Rennais FC": ["v2", ["#1a1a1a", "#e13327"]],
+  "Premier League AFC Bournemouth": ["rayas", ["#1a1a1a", "#da291c"]],
+  "Premier League Arsenal": ["banda", ["#ef0107", "#ffffff", "#063672"]],
+  "Premier League Aston Villa": ["v2", ["#670e36", "#95bfe5"]],
+  "Premier League Brentford": ["rayas", ["#e30613", "#ffffff"]],
+  "Premier League Brighton & Hove Albion": ["rayas", ["#ffffff", "#0057b8"]],
+  "Premier League Chelsea": ["liso", ["#034694", "#dba111"]],
+  "Premier League Crystal Palace": ["v2", ["#1b458f", "#c4122e"]],
+  "Premier League Everton": ["liso", ["#003399", "#ffffff"]],
+  "Premier League Fulham FC": ["banda", ["#ffffff", "#1a1a1a"]],
+  "Premier League Liverpool": ["liso", ["#c8102e", "#f6eb61"]],
+  "Premier League Manchester City": ["disco", ["#6cabdd", "#ffffff", "#1c2c5b"]],
+  "Premier League Manchester United": ["h2", ["#da291c", "#1a1a1a"]],
+  "Premier League Newcastle United": ["rayas", ["#1a1a1a", "#ffffff"]],
+  "Premier League Nottingham Forest": ["liso", ["#dd0000", "#ffffff"]],
+  "Premier League Tottenham Hotspur": ["h2", ["#ffffff", "#132257"]],
+  "Premier League West Ham United": ["cuartos", ["#7a263a", "#1bb1e7"]],
+  "Serie A AC Milan": ["rayas", ["#fb090b", "#1a1a1a"]],
+  "Serie A Atalanta": ["rayas", ["#1e71b8", "#1a1a1a"]],
+  "Serie A Bologna": ["v2", ["#1a2f48", "#a21c26"]],
+  "Serie A Como": ["liso", ["#0f5fa6", "#ffffff"]],
+  "Serie A Fiorentina": ["liso", ["#482e92", "#ffffff"]],
+  "Serie A Juventus": ["v2", ["#1a1a1a", "#ffffff"]],
+  "Serie A Lazio": ["banda", ["#87d8f7", "#ffffff"]],
+  "Serie A Napoli": ["disco", ["#12a0d7", "#ffffff"]],
+  "Serie A Roma": ["h2", ["#8e1f2f", "#f0bc42"]],
   "Bundesliga 1. FC Heidenheim 1846": [null, ["#e2001a", "#003f8a"]],
   "Bundesliga 1. FC Union Berlin": [null, ["#d4011d", "#ffffff"]],
   "Bundesliga 1. FSV Mainz 05": [null, ["#c3141e", "#ffffff"]],

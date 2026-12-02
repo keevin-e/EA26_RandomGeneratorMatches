@@ -57,26 +57,25 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 max(16px, 3vw) 48px; displa
 
 /* Cancha */
 .estadio { display: grid; border-radius: 20px; overflow: hidden; background: var(--tablero); box-shadow: 0 1px 0 var(--linea); }
-.cancha { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); align-items: center; min-height: clamp(340px, 38vw, 430px); padding: 36px 48px; color: #fff;
+.cancha { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); align-items: center; min-height: clamp(340px, 38vw, 430px); padding: 36px calc(var(--area) + 16px + var(--aire)); color: #fff; --area: 11%; --aire: 16px;
   background: repeating-linear-gradient(90deg, var(--cesped-a) 0 calc(100% / 12), var(--cesped-b) calc(100% / 12) calc(100% / 6)); }
 .cancha::before { content: ""; position: absolute; inset: 16px; border: 2px solid var(--cal); border-radius: 2px; pointer-events: none; }
 .cancha::after { content: ""; position: absolute; top: 16px; bottom: 16px; left: 50%; border-left: 2px solid var(--cal); pointer-events: none; }
-.area { position: absolute; top: 28%; height: 44%; width: 11%; border: 2px solid var(--cal); pointer-events: none; }
+.area { position: absolute; top: 28%; height: 44%; width: var(--area); border: 2px solid var(--cal); pointer-events: none; }
 .area.izq { left: 16px; border-left: 0; }
 .area.der { right: 16px; border-right: 0; }
 .centro { position: relative; z-index: 1; display: grid; place-items: center; height: 100%; }
 .centro::before { content: ""; position: absolute; width: 128px; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--cal); }
 .centro span { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--tablero); font: 600 16px/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; color: #fff; }
 
-.cromo { position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; gap: 10px; text-align: center; }
-.jugador { font: 600 14px/1 var(--display); text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.32); }
+.cromo { position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; gap: 10px; text-align: center; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+.jugador { font: 600 14px/1 var(--display); text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); color: #fff; text-shadow: none; }
 .cromo[data-lado="0"] .jugador { box-shadow: inset 3px 0 0 var(--estrella); }
 .cromo[data-lado="1"] .jugador { box-shadow: inset -3px 0 0 #fff; }
 .escudo { width: clamp(96px, 11vw, 128px); height: auto; aspect-ratio: 72 / 84; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); }
-img.escudo { object-fit: contain; }
 .escudo text { font: 700 20px/1 var(--display); letter-spacing: 0.04em; }
-.equipo { font: 700 clamp(26px, 3.4vw, 40px)/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; max-width: 100%; }
-.liga { font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.88); margin-top: -4px; }
+.equipo { font: 700 clamp(26px, 3.4vw, 40px)/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+.liga { font-size: 15px; line-height: 20px; font-weight: 600; color: #fff; margin-top: -4px; }
 .estrellas { display: flex; gap: 3px; }
 .estrellas svg { width: 20px; height: 20px; }
 .cambiar { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; margin-top: 4px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(0, 0, 0, 0.22); color: #fff; font-weight: 500; font-size: 14px; cursor: pointer; transition: background-color 150ms var(--curva), border-color 150ms var(--curva), transform 120ms var(--curva); }
@@ -84,14 +83,14 @@ img.escudo { object-fit: contain; }
 .cambiar:active { transform: scale(0.97); }
 .cambiar:disabled { opacity: 0.5; cursor: not-allowed; }
 .cromo .vacio { color: rgba(255, 255, 255, 0.8); font-size: 15px; }
-.cromo.girando .equipo, .cromo.girando .liga { opacity: 0.6; }
+.cromo.girando .equipo, .cromo.girando .liga { opacity: 0.75; }
 .cromo.revelado .escudo, .cromo.revelado .equipo { animation: revelar 420ms var(--curva); }
 @keyframes revelar { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
 
 /* Marcador */
 .marcador { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(120px, auto) auto minmax(0, 1fr); align-items: center; gap: 28px; padding: 14px 28px; color: #f4f3ee; }
 .marcador[hidden] { display: none; }
-.m-jug { font: 600 18px/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.75); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-jug { font: 600 18px/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.05em; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .m-jug[data-lado="1"] { text-align: right; }
 .m-num { font: 700 clamp(44px, 5vw, 60px)/1 var(--display); font-variant-numeric: tabular-nums; min-width: 2ch; text-align: center; }
 .diferencia { display: grid; justify-items: center; gap: 2px; text-align: center; }
@@ -179,17 +178,17 @@ legend { font: 600 15px/1 var(--display); text-transform: uppercase; letter-spac
 @media (max-width: 900px) {
   .ajustes { grid-template-columns: minmax(0, 1fr); }
   .ir-ajustes { display: inline-flex; }
-  .cancha { padding: 32px 32px; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); }
+  .cancha { padding: 32px calc(var(--area) + 16px + var(--aire)); --aire: 10px; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); }
   .centro::before { width: 96px; }
 }
 
 /* Celular: la cancha se pone vertical */
 @media (max-width: 640px) {
   .barra .meta { display: none; }
-  .cancha { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 104px minmax(0, 1fr); min-height: 740px; padding: 76px 24px;
+  .cancha { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 104px minmax(0, 1fr); min-height: 740px; padding: calc(16px + 52px + 16px) 28px;
     background: repeating-linear-gradient(0deg, var(--cesped-a) 0 calc(100% / 12), var(--cesped-b) calc(100% / 12) calc(100% / 6)); }
   .cancha::after { top: 50%; left: 16px; right: 16px; bottom: auto; border-left: 0; border-top: 2px solid var(--cal); }
-  .area { top: auto; left: 28%; width: 44%; height: 7%; }
+  .area { top: auto; left: 28%; width: 44%; height: 52px; }
   .area.izq { top: 16px; left: 28%; border-left: 2px solid var(--cal); border-top: 0; }
   .area.der { bottom: 16px; right: auto; left: 28%; border-right: 2px solid var(--cal); border-bottom: 0; }
   .centro::before { width: 72px; }

@@ -26,8 +26,6 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
   let sorteador = null;
   let estado = cargarEstado();
   let girando = false;
-  let coloresEquipos = {};   // colores.json: {equipo: [principal, secundario]}
-  let escudosLocales = {};   // escudos/indice.json: solo existe en la copia local (ver scripts/escudos.py)
 
   function cargarEstado() {
     const base = { jugadores: [...JUGADORES_DEFAULT], ajustes: {}, recientes: [], partido: null, partidos: [] };
@@ -56,12 +54,8 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
   }
 
   function escudo(equipo) {
-    const archivo = escudosLocales[equipo.id];
-    if (archivo) {
-      return `<img class="escudo" src="escudos/${encodeURIComponent(archivo)}" alt="" width="72" height="84" decoding="async">`;
-    }
-    // Sin imagen: selecciones con su bandera; clubes con un diseño propio y sus colores o los de su liga.
-    const diseno = disenoEscudo(equipo, coloresEquipos[equipo.id], COLOR_LIGA[equipo.liga] || "#5e6b80");
+    // Selecciones con su bandera; clubes con sus colores (o los de su liga si es un club nuevo).
+    const diseno = disenoEscudo(equipo, null, COLOR_LIGA[equipo.liga] || "#5e6b80");
     return svgEscudo(diseno, esc(iniciales(equipo)));
   }
 
@@ -353,9 +347,6 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
       $("#cancha").innerHTML = '<p class="vacio">No se pudo leer equipos.json. Abre la página desde un servidor (python3 -m http.server -d web)</p>';
       return;
     }
-    // Opcionales: si faltan, se usan los escudos genéricos con el color de cada liga.
-    const opcional = (ruta) => fetch(ruta).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-    [coloresEquipos, escudosLocales] = await Promise.all([opcional("colores.json"), opcional("escudos/indice.json")]);
     sorteador = new Sorteador(equipos, estado.ajustes);
     sorteador.historial = Array.isArray(estado.recientes) ? estado.recientes.filter((n) => n in equipos) : [];
     // Descarta un partido guardado si sus equipos ya no existen en los datos.

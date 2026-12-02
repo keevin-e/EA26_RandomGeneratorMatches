@@ -151,12 +151,11 @@ test("todas las selecciones de los datos tienen traducción", () => {
   assert.deepEqual(faltan, []);
 });
 
-test("cada selección tiene bandera y cada club sin escudo tiene colores", async () => {
+test("cada selección tiene bandera y cada club su escudo propio", async () => {
   const { BANDERAS, CLUBES, disenoEscudo, svgEscudo } = await import("../../web/escudo.js");
   const equipos = JSON.parse(readFileSync(new URL("../../web/equipos.json", import.meta.url), "utf-8"));
-  const colores = JSON.parse(readFileSync(new URL("../../web/colores.json", import.meta.url), "utf-8"));
   const sinBandera = Object.keys(equipos).filter((n) => separarLiga(n)[0] === "Selección" && !BANDERAS[n]);
-  const sinColores = Object.keys(equipos).filter((n) => separarLiga(n)[0] !== "Selección" && !colores[n] && !CLUBES[n]);
+  const sinColores = Object.keys(equipos).filter((n) => separarLiga(n)[0] !== "Selección" && !CLUBES[n]);
   assert.deepEqual(sinBandera, []);
   assert.deepEqual(sinColores, []);
 
