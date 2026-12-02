@@ -50,10 +50,10 @@ fieldset { border: 0; min-inline-size: 0; }
 .principal { display: grid; gap: 20px; }
 
 /* Cancha: el momento */
-.cancha { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); align-items: stretch; padding: 24px; border-radius: 16px; background: var(--tarjeta); border: 1px solid var(--linea); overflow: hidden; }
+.cancha { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); align-items: stretch; padding: 24px; border-radius: 16px; background: var(--tarjeta); border: 1px solid var(--linea); overflow: hidden; }
 .cancha::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--linea-fuerte); }
 .centro { position: relative; display: grid; place-items: center; }
-.centro::before { content: ""; position: absolute; width: 112px; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--linea-fuerte); background: var(--tarjeta); }
+.centro::before { content: ""; position: absolute; width: 88px; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--linea-fuerte); background: var(--tarjeta); }
 .centro span { position: relative; font: 500 13px/1 var(--mono); color: var(--t3); }
 
 .cromo { position: relative; display: grid; justify-items: center; align-content: start; gap: 12px; padding: 24px 20px 20px; border-radius: 12px; background: var(--elevado); border: 1px solid var(--linea); text-align: center; box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 6%, transparent); }
@@ -76,8 +76,8 @@ fieldset { border: 0; min-inline-size: 0; }
 
 /* Estado bajo la cancha */
 .estado { display: grid; justify-items: center; gap: 8px; min-height: 52px; text-align: center; }
-.diferencia { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--t2); }
-.diferencia::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--punto, var(--t3)); }
+.diferencia { font-size: 14px; line-height: 20px; color: var(--t2); text-wrap: balance; }
+.diferencia::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: 1px; border-radius: 50%; background: var(--punto, var(--t3)); }
 .diferencia b { font: 500 14px/20px var(--mono); color: var(--t1); font-variant-numeric: tabular-nums; }
 .aviso { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; color: var(--alerta); }
 .aviso[hidden] { display: none; }
@@ -165,9 +165,9 @@ legend { font-size: 13px; line-height: 20px; color: var(--t2); margin-bottom: 8p
 @media (max-width: 640px) {
   .app { padding-top: 16px; gap: 16px; }
   .principal { gap: 16px; }
-  .cancha { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 48px auto; padding: 12px; }
+  .cancha { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 72px auto; padding: 12px; }
   .cancha::before { top: 50%; bottom: auto; left: 0; right: 0; border-left: 0; border-top: 1px solid var(--linea-fuerte); }
-  .centro::before { width: 64px; }
+  .centro::before { width: 48px; }
   .cromo { grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-areas: "escudo jugador rating" "escudo equipo rating" "escudo liga rating" "estrellas estrellas cambiar"; justify-items: start; align-items: center; text-align: left; gap: 0 12px; padding: 16px; }
   .jugador { grid-area: jugador; }
   .escudo { grid-area: escudo; width: 48px; height: 56px; margin: 0; }
