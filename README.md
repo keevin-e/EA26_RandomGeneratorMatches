@@ -47,12 +47,18 @@ python scripts/escudos.py --aplicar  # recorta los escudos a 120 px y calcula su
 Genera dos cosas:
 
 - `web/colores.json`: los dos colores principales de cada escudo. Se versiona y se publica; el escudo genérico se pinta con ellos.
-- `web/escudos/`: los escudos en PNG. **Son marcas de cada club**: quedan solo en tu computadora para uso personal; git los ignora y no se publican en el artefacto ni en GitHub Pages.
+- `web/escudos/`: los escudos en PNG y su `indice.json`. **Son marcas de cada club**, así que git los ignora y GitHub Pages no los publica. El artefacto de Claude sí los incluye: se suben a mano junto con el resto de `web/`.
+
+Si un escudo se guardó sin página que diga de qué equipo es (por ejemplo, imágenes sueltas `60(3).png`), asígnalo a mano con un JSON `{"ruta de la imagen": "nombre en all_random.json"}`:
+
+```bash
+python scripts/escudos.py --manual mapa.json --aplicar
+```
 
 ### Publicación
 
 - **GitHub Pages**: [.github/workflows/pages.yml](.github/workflows/pages.yml) prueba y publica `web/` en cada push a `main` que toque la web. Hay que activarlo una vez en *Settings → Pages → Source: GitHub Actions*.
-- **Artefacto de Claude**: se publica la carpeta `web/` (index.html, estilos.css, app.js, sorteo.js y equipos.json) como versión nueva del artefacto.
+- **Artefacto de Claude**: se publica la carpeta `web/` (index.html, estilos.css, app.js, sorteo.js, equipos.json, colores.json y escudos/) como versión nueva del artefacto.
 
 ### Pruebas de la web
 
