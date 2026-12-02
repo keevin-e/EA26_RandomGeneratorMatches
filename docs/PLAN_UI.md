@@ -63,7 +63,7 @@ Avisos en la propia página, no en ventanas emergentes: "los filtros dejan menos
 
 Nombres, ajustes e historial se guardan en `localStorage`, así que se mantienen al recargar.
 
-**Visual**: tema oscuro con acentos verde césped; tarjetas tipo cromo con las estrellas en dorado y un color distinto para cada jugador (verde y azul, como en la consola). No se usan logos, escudos ni la marca de EA o de los clubes: cada equipo lleva un distintivo con sus iniciales y un color por liga.
+**Visual**: sigue las reglas de [unslop](https://github.com/heydamir/unslop): rampa neutra ink (tema claro y oscuro), un solo acento musgo de césped, Space Grotesk con JetBrains Mono para las cifras, iconos de línea y nada de emoji, degradados ni brillos. El color fuerte se reserva para el momento principal: los cromos, con estrellas doradas y un escudo del color de su liga. No se usan logos ni escudos reales de EA o de los clubes: cada equipo lleva sus iniciales. La firma es la línea de medio campo con el círculo central detrás del vs.
 
 ## 4. Publicación
 
@@ -81,13 +81,12 @@ Correr el importador y `scripts/construir_web.py`. Pages se actualiza solo con e
 
 ## 5. Fases y commits
 
-| Fase | Contenido | Versión |
+| Fase | Contenido | Estado |
 |---|---|---|
-| 0 | Este plan | — |
-| 1 | `sorteo.js` + pruebas con node:test + `construir_web.py` | — |
-| 2 | Interfaz funcional (HTML, CSS y app.js) con todas las opciones del menú | v0.1, primera publicación |
-| 3 | Visual final: animación del sorteo, historial, diseño adaptable a celular | v0.2 |
-| 4 | Workflow de GitHub Pages y README actualizado (uso web y cómo republicar) | v0.3 |
+| 0 | Este plan | Hecho |
+| 1 | `sorteo.js` + pruebas con node:test + `construir_web.py` | Hecho |
+| 2 y 3 | Interfaz completa: cromos, ajustes, historial, animación de ruleta y diseño adaptable | Hecho, artefacto v0.1 |
+| 4 | Workflow de GitHub Pages y README actualizado | Hecho |
 
 Cada fase es un commit (o varios pequeños) en la rama `UI`; al terminar se abre un PR hacia `main`.
 
