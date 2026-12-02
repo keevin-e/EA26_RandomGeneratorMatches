@@ -231,7 +231,10 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
       throw e;
     }
     const aplicar = () => {
-      estado.partido = { orden: resultado.jugadores, equipos: resultado.equipos.map((e) => e.id) };
+      // Cada jugador conserva su lado (Jugador 1 a la izquierda); lo que se reparte al azar son los equipos.
+      const equipos = [];
+      resultado.jugadores.forEach((jugador, i) => { equipos[jugador] = resultado.equipos[i].id; });
+      estado.partido = { orden: [0, 1], equipos };
       registrarPartido();
       guardar();
       renderPartido();
