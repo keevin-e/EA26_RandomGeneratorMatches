@@ -225,9 +225,8 @@ __marimo__/
 # macOS
 .DS_Store
 
-# Escudos descargados por scripts/escudos.py: solo para uso personal, no se versionan ni se publican
+# Escudos: marcas de cada club, fuera de git (se publican solo en el artefacto)
+escudos_originales/
 web/escudos/
-# Recursos que el navegador guarda junto a las páginas de SoFIFA ("Página web, completa")
+# Recursos que el navegador guarda junto a las páginas web
 *_files/
-# Escudos guardados de SoFIFA, renombrados por equipo (fuente de scripts/escudos.py)
-escudos_sofifa/

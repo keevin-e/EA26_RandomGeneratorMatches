@@ -32,12 +32,9 @@ Atajo: **Espacio** sortea un partido nuevo.
 | [web/estilos.css](web/estilos.css) | Estilos |
 | [web/equipos.json](web/equipos.json) | Copia de `all_random.json`, generada por `scripts/construir_web.py` |
 
-### Escudos y colores de los clubes
+### Escudos y colores
 
-Por defecto cada equipo lleva un escudo genérico con sus iniciales. [scripts/escudos.py](scripts/escudos.py) mejora eso a partir de las páginas de SoFIFA:
-
-1. Guarda las páginas de equipos de SoFIFA en `sofifa_html/` con **"Página web, completa"** (no "solo HTML"): así el navegador guarda también las imágenes en una carpeta `…_files`. El script no descarga nada de SoFIFA, porque su servidor bloquea las descargas directas.
-2. Ejecuta:
+Los escudos salen de la carpeta `escudos_originales/`: una imagen por equipo, con el mismo nombre que en `all_random.json` (`Premier League Arsenal.png`, `Spain.png`…). Para agregar o cambiar uno, pon la imagen ahí y ejecuta:
 
 ```bash
 python scripts/escudos.py            # vista previa: qué equipos tienen escudo
@@ -46,14 +43,10 @@ python scripts/escudos.py --aplicar  # recorta los escudos a 120 px y calcula su
 
 Genera dos cosas:
 
-- `web/colores.json`: los dos colores principales de cada escudo. Se versiona y se publica; el escudo genérico se pinta con ellos.
-- `web/escudos/`: los escudos en PNG y su `indice.json`. **Son marcas de cada club**, así que git los ignora y GitHub Pages no los publica. El artefacto de Claude sí los incluye: se suben a mano junto con el resto de `web/`.
+- `web/escudos/`: cada escudo recortado y centrado, con su `indice.json`.
+- `web/colores.json`: los dos colores principales de cada escudo. Los equipos sin imagen llevan un escudo genérico con sus iniciales pintado con esos colores (o con el color de su liga).
 
-Si un escudo se guardó sin página que diga de qué equipo es (por ejemplo, imágenes sueltas `60(3).png`), asígnalo a mano con un JSON `{"ruta de la imagen": "nombre en all_random.json"}`:
-
-```bash
-python scripts/escudos.py --manual mapa.json --aplicar
-```
+**Los escudos son marcas de cada club**, así que `escudos_originales/` y `web/escudos/` no se versionan y GitHub Pages no los publica. El artefacto de Claude sí los incluye: se suben a mano junto con el resto de `web/`.
 
 ### Publicación
 

@@ -7,18 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from PIL import Image
 
-from escudos import TAMANO, ajustar, colores_de, emparejar, escudos_en_pagina
-
-PAGINA = """
-<table><tr><td>
-  <img class="team" data-type="team" data-src="https://cdn.sofifa.net/meta/team/19/60.png"
-       src="./Premier%20League_files/60.png">
-  <a href="https://sofifa.com/team/1/arsenal-fc/">Arsenal FC</a>
-</td></tr><tr><td>
-  <img class="team" data-type="team" src="https://cdn.sofifa.net/meta/team/8/60.png">
-  <a href="https://sofifa.com/team/9/liverpool/">Liverpool</a>
-</td></tr></table>
-"""
+from escudos import TAMANO, ajustar, buscar_escudos, colores_de, nombre_archivo
 
 
 class TestEscudos(unittest.TestCase):
@@ -38,22 +27,16 @@ class TestEscudos(unittest.TestCase):
         ruta.parent.mkdir(parents=True, exist_ok=True)
         imagen.save(ruta)
 
-    def test_solo_usa_imagenes_guardadas_junto_a_la_pagina(self):
-        self._escudo(self.dir / "Premier League_files" / "60.png")
-        pagina = self.dir / "Premier League.html"
-        pagina.write_text(PAGINA, encoding="utf-8")
-        encontrados = escudos_en_pagina(pagina, "Premier League")["Premier League"]
-        self.assertEqual(list(encontrados), ["Arsenal FC"])
-        self.assertTrue(encontrados["Arsenal FC"].is_file())
+    def test_solo_toma_imagenes_con_nombre_de_equipo(self):
+        for nombre in ("Premier League Arsenal.png", "Spain.png", "Galatasaray.png", "notas.txt"):
+            (self.dir / nombre).write_bytes(b"")
+        self._escudo(self.dir / "otros" / "Premier League Chelsea.png")
+        equipos = {"Premier League Arsenal": 84, "Spain": 86, "Premier League Chelsea": 82}
+        self.assertEqual(set(buscar_escudos(self.dir, equipos)), {"Premier League Arsenal", "Spain"})
 
-    def test_la_liga_de_la_fila_manda_sobre_la_del_archivo(self):
-        self._escudo(self.dir / "Premier League_files" / "60.png")
-        pagina = self.dir / "clubes.html"
-        pagina.write_text(PAGINA.replace(
-            '<a href="https://sofifa.com/team/1/arsenal-fc/">Arsenal FC</a>',
-            '<a href="https://sofifa.com/team/1/arsenal-fc/">Arsenal FC</a> <a href="/teams?lg=13">Premier League</a>'),
-            encoding="utf-8")
-        self.assertEqual(list(escudos_en_pagina(pagina)), ["Premier League"])
+    def test_nombre_de_archivo_seguro(self):
+        self.assertEqual(nombre_archivo("Bundesliga Borussia Mönchengladbach"), "bundesligaborussiamonchengladbach.png")
+        self.assertEqual(nombre_archivo("Premier League Brighton & Hove Albion"), "premierleaguebrightonhovealbion.png")
 
     def test_ajusta_a_un_lienzo_cuadrado_y_saca_los_colores(self):
         origen, destino = self.dir / "a.png", self.dir / "b.png"
@@ -68,14 +51,6 @@ class TestEscudos(unittest.TestCase):
         rojo = colores[0]
         self.assertGreater(int(rojo[1:3], 16), 180)
         self.assertLess(int(rojo[3:5], 16), 80)
-
-    def test_empareja_nombres_parecidos_y_descarta_los_lejanos(self):
-        escudos = {"Arsenal FC": Path("a"), "Manchester City": Path("b"), "Werder Bremen": Path("c")}
-        asignados, sin_escudo = emparejar(
-            ["Premier League Arsenal", "Premier League Leicester City", "Bundesliga SV Werder Bremen"], escudos)
-        self.assertEqual(asignados["Premier League Arsenal"][0], "Arsenal FC")
-        self.assertEqual(asignados["Bundesliga SV Werder Bremen"][0], "Werder Bremen")
-        self.assertEqual(sin_escudo, ["Premier League Leicester City"])
 
 
 if __name__ == "__main__":
