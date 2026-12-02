@@ -224,3 +224,6 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+# Escudos descargados por scripts/escudos.py: solo para uso personal, no se versionan ni se publican
+web/escudos/

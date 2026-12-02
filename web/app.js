@@ -26,6 +26,8 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
   let sorteador = null;
   let estado = cargarEstado();
   let girando = false;
+  let coloresEquipos = {};   // colores.json: {equipo: [principal, secundario]}
+  let escudosLocales = {};   // escudos/indice.json: solo existe en la copia local (ver scripts/escudos.py)
 
   function cargarEstado() {
     const base = { jugadores: [...JUGADORES_DEFAULT], ajustes: {}, recientes: [], partido: null, partidos: [] };
@@ -52,13 +54,28 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
     return palabras.slice(0, 3).map((p) => p[0]).join("").toUpperCase();
   }
 
+  // Luminancia relativa aproximada de un color #rrggbb, para elegir texto claro u oscuro.
+  function esClaro(hex) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6;
+  }
+
   function escudo(equipo) {
-    const color = COLOR_LIGA[equipo.liga] || "#5e6b80";
+    const archivo = escudosLocales[equipo.id];
+    if (archivo) {
+      return `<img class="escudo" src="escudos/${encodeURIComponent(archivo)}" alt="" width="72" height="84" decoding="async">`;
+    }
+    // Sin escudo guardado: escudo genérico con los colores del club, o el color de su liga.
+    const propios = coloresEquipos[equipo.id] || [];
+    const valido = (c) => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
+    const fondo = valido(propios[0]) ? propios[0] : COLOR_LIGA[equipo.liga] || "#5e6b80";
+    const borde = valido(propios[1]) ? propios[1] : "#ffffff";
+    const tinta = esClaro(fondo) ? "#111827" : "#ffffff";
     return `<svg class="escudo" viewBox="0 0 72 84" aria-hidden="true">
-      <path d="${ESCUDO}" fill="${color}"/>
-      <path d="M36 2 68 12v28c0 22-14 36-32 42Z" fill="#000" opacity="0.16"/>
-      <path d="${ESCUDO}" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="1.5" transform="translate(36 42) scale(0.86) translate(-36 -42)"/>
-      <text x="36" y="49" text-anchor="middle" fill="#fff">${esc(iniciales(equipo))}</text>
+      <path d="${ESCUDO}" fill="${fondo}"/>
+      <path d="M36 2 68 12v28c0 22-14 36-32 42Z" fill="#000" opacity="0.14"/>
+      <path d="${ESCUDO}" fill="none" stroke="${borde}" stroke-opacity="${valido(propios[1]) ? 0.9 : 0.22}" stroke-width="${valido(propios[1]) ? 3 : 1.5}" transform="translate(36 42) scale(0.86) translate(-36 -42)"/>
+      <text x="36" y="49" text-anchor="middle" fill="${tinta}">${esc(iniciales(equipo))}</text>
     </svg>`;
   }
 
@@ -339,6 +356,9 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
       $("#cancha").innerHTML = '<p class="vacio">No se pudo leer equipos.json. Abre la página desde un servidor (python3 -m http.server -d web)</p>';
       return;
     }
+    // Opcionales: si faltan, se usan los escudos genéricos con el color de cada liga.
+    const opcional = (ruta) => fetch(ruta).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    [coloresEquipos, escudosLocales] = await Promise.all([opcional("colores.json"), opcional("escudos/indice.json")]);
     sorteador = new Sorteador(equipos, estado.ajustes);
     sorteador.historial = Array.isArray(estado.recientes) ? estado.recientes.filter((n) => n in equipos) : [];
     // Descarta un partido guardado si sus equipos ya no existen en los datos.

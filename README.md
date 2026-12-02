@@ -32,6 +32,23 @@ Atajo: **Espacio** sortea un partido nuevo.
 | [web/estilos.css](web/estilos.css) | Estilos |
 | [web/equipos.json](web/equipos.json) | Copia de `all_random.json`, generada por `scripts/construir_web.py` |
 
+### Escudos y colores de los clubes
+
+Por defecto cada equipo lleva un escudo genérico con sus iniciales. [scripts/escudos.py](scripts/escudos.py) mejora eso a partir de las páginas de SoFIFA:
+
+1. Guarda las páginas de equipos de SoFIFA en `sofifa_html/` con **"Página web, completa"** (no "solo HTML"): así el navegador guarda también las imágenes en una carpeta `…_files`. El script no descarga nada de SoFIFA, porque su servidor bloquea las descargas directas.
+2. Ejecuta:
+
+```bash
+python scripts/escudos.py            # vista previa: qué equipos tienen escudo
+python scripts/escudos.py --aplicar  # recorta los escudos a 120 px y calcula sus colores
+```
+
+Genera dos cosas:
+
+- `web/colores.json`: los dos colores principales de cada escudo. Se versiona y se publica; el escudo genérico se pinta con ellos.
+- `web/escudos/`: los escudos en PNG. **Son marcas de cada club**: quedan solo en tu computadora para uso personal; git los ignora y no se publican en el artefacto ni en GitHub Pages.
+
 ### Publicación
 
 - **GitHub Pages**: [.github/workflows/pages.yml](.github/workflows/pages.yml) prueba y publica `web/` en cada push a `main` que toque la web. Hay que activarlo una vez en *Settings → Pages → Source: GitHub Actions*.

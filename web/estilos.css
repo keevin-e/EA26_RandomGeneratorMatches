@@ -61,6 +61,7 @@ fieldset { border: 0; min-inline-size: 0; }
 .jugador::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--t3); }
 .cromo[data-lado="0"] .jugador::before { background: var(--acento); }
 .escudo { width: 72px; height: 84px; margin-top: 4px; }
+img.escudo { object-fit: contain; }
 .escudo text { font: 600 20px/1 var(--sans); letter-spacing: 0.02em; }
 .equipo { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; min-height: 2.3em; display: grid; place-items: center; }
 .liga { font-size: 13px; line-height: 20px; color: var(--t3); margin-top: -8px; }
