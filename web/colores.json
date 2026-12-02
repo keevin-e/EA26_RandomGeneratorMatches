@@ -11,6 +11,49 @@
   "#0884d1",
   "#fbfcf8"
  ],
+ "Bundesliga Bayer 04 Leverkusen": [
+  "#fdfdfd",
+  "#82774b"
+ ],
+ "Bundesliga Borussia Dortmund": [
+  "#fcda00",
+  "#010000"
+ ],
+ "Bundesliga Borussia Mönchengladbach": [
+  "#000000",
+  "#666666"
+ ],
+ "Bundesliga Eintracht Frankfurt": [
+  "#fffefe",
+  "#dd0105"
+ ],
+ "Bundesliga FC Bayern München": [
+  "#fef6f8",
+  "#eb002e"
+ ],
+ "Bundesliga RB Leipzig": [
+  "#e43664",
+  "#71839a"
+ ],
+ "Bundesliga SC Freiburg": [
+  "#1b181c",
+  "#fefefe"
+ ],
+ "Bundesliga SV Werder Bremen": [
+  "#209155",
+  "#fefffe"
+ ],
+ "Bundesliga TSG 1899 Hoffenheim": [
+  "#1961b5",
+  "#a9c5e6"
+ ],
+ "Bundesliga VfB Stuttgart": [
+  "#fefefe",
+  "#d6182e"
+ ],
+ "Bundesliga VfL Wolfsburg": [
+  "#56af00"
+ ],
  "Croatia": [
   "#387ab3",
   "#e92025"
@@ -29,6 +72,90 @@
   "#ffffff",
   "#1154b1"
  ],
+ "La Liga Athletic Club": [
+  "#fefefe",
+  "#c2beba"
+ ],
+ "La Liga Atlético Madrid": [
+  "#272c6c",
+  "#e32126"
+ ],
+ "La Liga CA Osasuna": [
+  "#d81421",
+  "#052f72"
+ ],
+ "La Liga FC Barcelona": [
+  "#ebbd08",
+  "#bd003b"
+ ],
+ "La Liga Getafe CF": [
+  "#015295",
+  "#c1bfae"
+ ],
+ "La Liga Girona FC": [
+  "#cd172e",
+  "#da656d"
+ ],
+ "La Liga RC Celta": [
+  "#e8254f",
+  "#86c1eb"
+ ],
+ "La Liga RCD Mallorca": [
+  "#ee1325",
+  "#e4cb06"
+ ],
+ "La Liga Rayo Vallecano": [
+  "#c9ae42",
+  "#fffffe"
+ ],
+ "La Liga Real Betis Balompié": [
+  "#fcfdfc",
+  "#158e40"
+ ],
+ "La Liga Real Madrid": [
+  "#ebbd09",
+  "#f9fbfd"
+ ],
+ "La Liga Real Sociedad": [
+  "#d39b16",
+  "#133b8a"
+ ],
+ "La Liga Valencia CF": [
+  "#ffe841",
+  "#e82e22"
+ ],
+ "La Liga Villarreal CF": [
+  "#024d84",
+  "#faec6e"
+ ],
+ "Ligue 1 AS Monaco": [
+  "#f0c6b8",
+  "#ff0f35"
+ ],
+ "Ligue 1 Lille OSC": [
+  "#1a1664",
+  "#ffffff"
+ ],
+ "Ligue 1 Olympique Lyonnais": [
+  "#0619a5",
+  "#da4d61"
+ ],
+ "Ligue 1 Olympique de Marseille": [
+  "#009dda",
+  "#b4916b"
+ ],
+ "Ligue 1 Paris Saint-Germain": [
+  "#004070",
+  "#cfdae2"
+ ],
+ "Ligue 1 RC Lens": [
+  "#c30c0e",
+  "#fdd800"
+ ],
+ "Ligue 1 Stade Rennais FC": [
+  "#df2d23",
+  "#000000"
+ ],
  "Morocco": [
   "#31845e",
   "#e82d2f"
@@ -40,6 +167,103 @@
  "Portugal": [
   "#7a7250",
   "#552117"
+ ],
+ "Premier League AFC Bournemouth": [
+  "#fefefe",
+  "#c91317"
+ ],
+ "Premier League Arsenal": [
+  "#da0207",
+  "#b29573"
+ ],
+ "Premier League Aston Villa": [
+  "#95c1e9",
+  "#fee605"
+ ],
+ "Premier League Brentford": [
+  "#bc0303",
+  "#d3807c"
+ ],
+ "Premier League Brighton & Hove Albion": [
+  "#005daa",
+  "#fefeff"
+ ],
+ "Premier League Chelsea": [
+  "#fefffd",
+  "#054694"
+ ],
+ "Premier League Crystal Palace": [
+  "#1c65ae",
+  "#d1d8de"
+ ],
+ "Premier League Everton": [
+  "#00009d",
+  "#7a7aca"
+ ],
+ "Premier League Fulham FC": [
+  "#fffefe",
+  "#020202"
+ ],
+ "Premier League Liverpool": [
+  "#e81a24"
+ ],
+ "Premier League Manchester City": [
+  "#fefeff",
+  "#b5cadb"
+ ],
+ "Premier League Manchester United": [
+  "#de130d",
+  "#ea7007"
+ ],
+ "Premier League Newcastle United": [
+  "#b09c72",
+  "#02b1eb"
+ ],
+ "Premier League Nottingham Forest": [
+  "#ec0000"
+ ],
+ "Premier League Tottenham Hotspur": [
+  "#000a3c",
+  "#5c6382"
+ ],
+ "Premier League West Ham United": [
+  "#7c2c3b",
+  "#f0d471"
+ ],
+ "Serie A AC Milan": [
+  "#1d101a",
+  "#7e0923"
+ ],
+ "Serie A Atalanta": [
+  "#2b5bad",
+  "#1e1a1b"
+ ],
+ "Serie A Bologna": [
+  "#f7f8f9",
+  "#212b3b"
+ ],
+ "Serie A Como": [
+  "#ffffff",
+  "#103f69"
+ ],
+ "Serie A Fiorentina": [
+  "#502e7f",
+  "#fefefe"
+ ],
+ "Serie A Juventus": [
+  "#000000"
+ ],
+ "Serie A Lazio": [
+  "#f9f9f6",
+  "#e7cb69"
+ ],
+ "Serie A Napoli": [
+  "#01aae5",
+  "#7ed2ef"
+ ],
+ "Serie A Roma": [
+  "#fcbd00",
+  "#97072b"
  ],
  "Spain": [
   "#ff0028",

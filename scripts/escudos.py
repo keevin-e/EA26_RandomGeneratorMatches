@@ -14,6 +14,10 @@ descargas directas.
 Uso:
     python scripts/escudos.py             # vista previa: qué equipos tienen escudo guardado
     python scripts/escudos.py --aplicar   # redimensiona los escudos y calcula los colores
+    python scripts/escudos.py --manual mapa.json --aplicar
+        # además asigna imágenes a mano: mapa.json = {"ruta/a/imagen.png": "Premier League Arsenal"}
+
+Los escudos y colores nuevos se suman a los que ya existen; no se borra ninguno.
 """
 import argparse
 import difflib
@@ -159,6 +163,8 @@ def colores_de(imagen: Image.Image) -> List[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--aplicar", action="store_true", help="redimensiona los escudos y calcula los colores")
+    parser.add_argument("--manual", type=Path,
+                        help='JSON {"ruta de imagen": "equipo"} para escudos sin página que los identifique')
     parser.add_argument("paginas", nargs="*", type=Path,
                         help="páginas .html guardadas fuera de sofifa_html/ (por defecto, solo las de esa carpeta)")
     args = parser.parse_args()
@@ -177,6 +183,19 @@ def main() -> int:
         sin_escudo += s
     sin_escudo += [e for e in equipos if separar_liga(e)[0] not in por_liga]
 
+    if args.manual:
+        base = args.manual.resolve().parent
+        for ruta, clave in json.loads(args.manual.read_text(encoding="utf-8")).items():
+            imagen = (base / ruta).resolve()
+            if clave not in equipos:
+                print(f"  manual: {clave} no está en all_random.json")
+            elif not imagen.is_file():
+                print(f"  manual: no existe {imagen}")
+            else:
+                asignados[clave] = ("manual", imagen, 1.0)
+                if clave in sin_escudo:
+                    sin_escudo.remove(clave)
+
     dudosos = {k: v for k, v in asignados.items() if v[2] < 0.9}
     print(f"{len(asignados)} de {len(equipos)} equipos con escudo")
     for clave, (sofifa, _, p) in sorted(dudosos.items()):
@@ -184,7 +203,7 @@ def main() -> int:
     for clave in sorted(sin_escudo):
         print(f"  sin escudo  {clave}")
     if not asignados:
-        print("\nNo hay escudos guardados. Guarda las páginas de SoFIFA con \"Página web, completa\" "
+        print("\nNo hay escudos nuevos. Guarda las páginas de SoFIFA con \"Página web, completa\" "
               "en sofifa_html/ para que el navegador guarde también las imágenes.")
         return 1
     if not args.aplicar:
@@ -192,19 +211,23 @@ def main() -> int:
         return 0
 
     CARPETA_ESCUDOS.mkdir(parents=True, exist_ok=True)
-    indice, colores = {}, {}
+    leer = lambda ruta: json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}  # noqa: E731
+    indice, colores = leer(CARPETA_ESCUDOS / "indice.json"), leer(COLORES)
+    nuevos = 0
     for clave, (_, origen, _) in sorted(asignados.items()):
         archivo = f"{normalizar(clave, quitar_ruido=False)}.png"
         try:
             ajustar(origen, CARPETA_ESCUDOS / archivo)
             colores[clave] = colores_de(Image.open(CARPETA_ESCUDOS / archivo))
             indice[clave] = archivo
+            nuevos += 1
         except OSError as e:
             print(f"  error  {clave}: {e}")
 
     (CARPETA_ESCUDOS / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     COLORES.write_text(json.dumps(colores, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"{len(indice)} escudos en {CARPETA_ESCUDOS.relative_to(RAIZ)} y colores en {COLORES.relative_to(RAIZ)}")
+    print(f"{nuevos} escudos procesados; {len(indice)} en total en {CARPETA_ESCUDOS.relative_to(RAIZ)} "
+          f"y colores en {COLORES.relative_to(RAIZ)}")
     return 0
 
 
