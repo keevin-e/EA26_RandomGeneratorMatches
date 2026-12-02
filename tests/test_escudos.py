@@ -42,9 +42,18 @@ class TestEscudos(unittest.TestCase):
         self._escudo(self.dir / "Premier League_files" / "60.png")
         pagina = self.dir / "Premier League.html"
         pagina.write_text(PAGINA, encoding="utf-8")
-        encontrados = escudos_en_pagina(pagina)
+        encontrados = escudos_en_pagina(pagina, "Premier League")["Premier League"]
         self.assertEqual(list(encontrados), ["Arsenal FC"])
         self.assertTrue(encontrados["Arsenal FC"].is_file())
+
+    def test_la_liga_de_la_fila_manda_sobre_la_del_archivo(self):
+        self._escudo(self.dir / "Premier League_files" / "60.png")
+        pagina = self.dir / "clubes.html"
+        pagina.write_text(PAGINA.replace(
+            '<a href="https://sofifa.com/team/1/arsenal-fc/">Arsenal FC</a>',
+            '<a href="https://sofifa.com/team/1/arsenal-fc/">Arsenal FC</a> <a href="/teams?lg=13">Premier League</a>'),
+            encoding="utf-8")
+        self.assertEqual(list(escudos_en_pagina(pagina)), ["Premier League"])
 
     def test_ajusta_a_un_lienzo_cuadrado_y_saca_los_colores(self):
         origen, destino = self.dir / "a.png", self.dir / "b.png"
@@ -52,6 +61,7 @@ class TestEscudos(unittest.TestCase):
         ajustar(origen, destino)
         resultado = Image.open(destino)
         self.assertEqual(resultado.size, (TAMANO, TAMANO))
+        self.assertEqual(resultado.getbbox()[2] - resultado.getbbox()[0], 90)  # 60x80 x1.5: el lado mayor llega a 120
         self.assertEqual(resultado.getpixel((0, 0))[3], 0)
         colores = colores_de(resultado)
         self.assertEqual(len(colores), 2)

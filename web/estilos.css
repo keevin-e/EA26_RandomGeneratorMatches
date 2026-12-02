@@ -78,6 +78,7 @@ img.escudo { object-fit: contain; }
 /* Estado bajo la cancha */
 .estado { display: grid; justify-items: center; gap: 8px; min-height: 52px; text-align: center; }
 .diferencia { font-size: 14px; line-height: 20px; color: var(--t2); text-wrap: balance; }
+.diferencia:empty { display: none; }
 .diferencia::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: 1px; border-radius: 50%; background: var(--punto, var(--t3)); }
 .diferencia b { font: 500 14px/20px var(--mono); color: var(--t1); font-variant-numeric: tabular-nums; }
 .aviso { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; color: var(--alerta); }

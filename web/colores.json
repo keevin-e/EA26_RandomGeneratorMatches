@@ -1,0 +1,48 @@
+{
+ "Argentina": [
+  "#d4ad49",
+  "#2e475e"
+ ],
+ "Belgium": [
+  "#1d1d1b",
+  "#fad408"
+ ],
+ "Brazil": [
+  "#0884d1",
+  "#fbfcf8"
+ ],
+ "Croatia": [
+  "#387ab3",
+  "#e92025"
+ ],
+ "England": [
+  "#193158",
+  "#fefefe"
+ ],
+ "France": [
+  "#cbb170"
+ ],
+ "Germany": [
+  "#a7926e"
+ ],
+ "Italy": [
+  "#ffffff",
+  "#1154b1"
+ ],
+ "Morocco": [
+  "#31845e",
+  "#e82d2f"
+ ],
+ "Netherlands": [
+  "#f26c21",
+  "#fafbfb"
+ ],
+ "Portugal": [
+  "#7a7250",
+  "#552117"
+ ],
+ "Spain": [
+  "#ff0028",
+  "#ff7815"
+ ]
+}

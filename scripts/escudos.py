@@ -31,7 +31,7 @@ from PIL import Image
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from importar_sofifa import ALIAS_SELECCIONES  # noqa: E402
+from importar_sofifa import ALIAS_SELECCIONES, LIGAS_SOFIFA, _liga_de_fila  # noqa: E402
 from main import separar_liga  # noqa: E402
 
 CARPETA_HTML = RAIZ / "sofifa_html"
@@ -67,28 +67,36 @@ def liga_de_archivo(archivo: Path) -> Optional[str]:
     return None
 
 
-def escudos_en_pagina(archivo: Path) -> Dict[str, Path]:
-    """{nombre en SoFIFA: imagen local del escudo} de cada escudo guardado junto a la página."""
+def escudos_en_pagina(archivo: Path, liga_archivo: Optional[str] = None) -> Dict[str, Dict[str, Path]]:
+    """
+    {liga: {nombre en SoFIFA: imagen local}} de cada escudo guardado junto a la página.
+
+    La liga sale de la fila del equipo (las listas de clubes mezclan ligas) o, si la fila no la
+    indica, del nombre del archivo. Los equipos de ligas que el programa no usa se ignoran.
+    """
     soup = BeautifulSoup(archivo.read_text(encoding="utf-8", errors="replace"), "html.parser")
-    encontrados = {}
+    encontrados: Dict[str, Dict[str, Path]] = {}
     for imagen in soup.find_all("img", attrs={"data-type": "team"}):
         src = imagen.get("src") or ""
         enlace = imagen.find_next("a", href=re.compile(r"/team/\d+"))
-        if not enlace or src.startswith(("http", "data:")) or not src:
+        if not enlace or not src or src.startswith(("http", "data:")):
             continue
+        fila = imagen.find_parent("tr")
+        id_liga = _liga_de_fila(fila)[0] if fila else None
+        liga = LIGAS_SOFIFA.get(id_liga) or liga_archivo
         local = (archivo.parent / unquote(src)).resolve()
-        if local.is_file() and local.suffix.lower() in (".png", ".webp", ".jpg", ".jpeg"):
-            encontrados.setdefault(enlace.get_text(" ", strip=True), local)
+        if liga and local.is_file() and local.suffix.lower() in (".png", ".webp", ".jpg", ".jpeg"):
+            encontrados.setdefault(liga, {}).setdefault(enlace.get_text(" ", strip=True), local)
     return encontrados
 
 
 def ajustar(origen: Path, destino: Path) -> None:
-    """Centra el escudo en un lienzo cuadrado transparente de TAMANO px."""
+    """Recorta el margen vacío y centra el escudo en un lienzo cuadrado transparente de TAMANO px."""
     imagen = Image.open(origen).convert("RGBA")
     caja = imagen.getbbox()
     if caja:
         imagen = imagen.crop(caja)
-    escala = TAMANO / max(imagen.size)
+    escala = min(TAMANO / max(imagen.size), 2.0)  # agrandar más del doble solo emborrona
     imagen = imagen.resize((max(1, round(imagen.width * escala)), max(1, round(imagen.height * escala))), Image.Resampling.LANCZOS)
     lienzo = Image.new("RGBA", (TAMANO, TAMANO), (0, 0, 0, 0))
     lienzo.paste(imagen, ((TAMANO - imagen.width) // 2, (TAMANO - imagen.height) // 2), imagen)
@@ -151,14 +159,15 @@ def colores_de(imagen: Image.Image) -> List[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--aplicar", action="store_true", help="redimensiona los escudos y calcula los colores")
+    parser.add_argument("paginas", nargs="*", type=Path,
+                        help="páginas .html guardadas fuera de sofifa_html/ (por defecto, solo las de esa carpeta)")
     args = parser.parse_args()
 
     equipos = json.loads((RAIZ / "all_random.json").read_text(encoding="utf-8"))
     por_liga: Dict[str, Dict[str, Path]] = {}
-    for archivo in sorted(CARPETA_HTML.glob("*.html")):
-        liga = liga_de_archivo(archivo)
-        if liga:
-            por_liga.setdefault(liga, {}).update(escudos_en_pagina(archivo))
+    for archivo in sorted(CARPETA_HTML.glob("*.html")) + args.paginas:
+        for liga, escudos in escudos_en_pagina(archivo, liga_de_archivo(archivo)).items():
+            por_liga.setdefault(liga, {}).update(escudos)
 
     asignados, sin_escudo = {}, []
     for liga, escudos in por_liga.items():
