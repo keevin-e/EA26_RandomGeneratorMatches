@@ -281,6 +281,7 @@ class InterfazPartido:
         rating2: int,
         jugador1: str = "",
         jugador2: str = "",
+        max_diferencia: int = DIFERENCIA_RATING_MAX,
     ) -> None:
         """Muestra los equipos, su liga, estrellas y ratings."""
         console.rule("[bold green]🏟️  EQUIPOS A JUGAR  🏟️")
@@ -300,7 +301,7 @@ class InterfazPartido:
         
         # Mostrar diferencia de rating
         diferencia = abs(rating1 - rating2)
-        color = "green" if diferencia <= 2 else "yellow" if diferencia <= 5 else "red"
+        color = "green" if diferencia <= max_diferencia else "yellow" if diferencia <= max_diferencia + 3 else "red"
         console.print(
             Align.center(f"[{color}]Diferencia de rating: {diferencia}[/{color}]")
         )
@@ -385,18 +386,18 @@ def generar_partido(gestor_equipos: GestorEquipos, jugadores: List[str]) -> Opti
         
         # Mostrar interfaz
         InterfazPartido.mostrar_contrincantes(*partido.jugadores)
-        mostrar_equipos_partido(partido)
+        mostrar_equipos_partido(partido, gestor_equipos.max_diferencia)
         return partido
-        
-    except Exception as e:
+
+    except ValueError as e:
         console.print(f"[bold red]Error al generar partido: {e}[/bold red]")
         return None
 
 
-def mostrar_equipos_partido(partido: Partido) -> None:
+def mostrar_equipos_partido(partido: Partido, max_diferencia: int = DIFERENCIA_RATING_MAX) -> None:
     (equipo1, rating1), (equipo2, rating2) = partido.equipos
     InterfazPartido.mostrar_equipos(
-        equipo1, rating1, equipo2, rating2, partido.jugadores[0], partido.jugadores[1]
+        equipo1, rating1, equipo2, rating2, partido.jugadores[0], partido.jugadores[1], max_diferencia
     )
 
 
@@ -424,7 +425,7 @@ def resortear_un_equipo(gestor_equipos: GestorEquipos, partido: Optional[Partido
         return
     
     console.print(f"\n🔄 Nuevo equipo para [bold]{partido.jugadores[indice]}[/bold]")
-    mostrar_equipos_partido(partido)
+    mostrar_equipos_partido(partido, gestor_equipos.max_diferencia)
 
 
 def pedir_entero(mensaje: str, minimo: int, maximo: int) -> Optional[int]:
@@ -553,7 +554,7 @@ def mostrar_menu(gestor_equipos: GestorEquipos) -> None:
 def menu_principal() -> None:
     """Función principal que maneja el menú del programa."""
     console.print(Panel(
-        Align.center("[bold green]⚽️  GENERADOR DE PARTIDOS FC 25  ⚽️[/bold green]"),
+        Align.center("[bold green]⚽️  GENERADOR DE PARTIDOS FC 26  ⚽️[/bold green]"),
         border_style="green",
     ))
     

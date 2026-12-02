@@ -1,10 +1,11 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from importar_sofifa import aplicar_cambios, calcular_cambios, leer_html
+from importar_sofifa import aplicar_cambios, calcular_cambios, leer_archivos, leer_html
 
 
 def fila(id_equipo, nombre, ovr, liga_href=None, liga="", att=80, mid=79, df=78):
@@ -56,6 +57,18 @@ class TestLeerHtml(unittest.TestCase):
         equipos, avisos = leer_html(SELECCIONES, Path("pagina.html"))
         self.assertEqual(equipos, [])
         self.assertEqual(len(avisos), 4)
+
+
+class TestLeerArchivos(unittest.TestCase):
+    def test_pagina_de_clasificacion_indica_la_url_correcta(self):
+        with tempfile.TemporaryDirectory() as carpeta:
+            ruta = Path(carpeta) / "Premier League.html"
+            ruta.write_text("<!-- saved from url=(0028)https://sofifa.com/league/13 -->"
+                            "<table><tr><td>Arsenal</td><td>30</td></tr></table>", encoding="utf-8")
+            equipos, avisos = leer_archivos([ruta])
+        self.assertEqual(equipos, {})
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("https://sofifa.com/teams?lg=13", avisos[0])
 
 
 class TestCambios(unittest.TestCase):

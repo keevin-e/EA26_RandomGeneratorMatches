@@ -1,4 +1,4 @@
-# FC 25 Random Club ⚽️
+# FC 26 Random Club ⚽️
 
 Programa de terminal que sortea partidos equilibrados de EA Sports FC entre dos jugadores. Elige dos equipos (clubes o selecciones) con un rating parecido y se los asigna al azar a cada jugador.
 
@@ -80,7 +80,9 @@ Puedes editar el archivo a mano para agregar, quitar o ajustar equipos.
 
 [importar_sofifa.py](importar_sofifa.py) lee páginas de SoFIFA guardadas desde el navegador:
 
-1. Abre en el navegador las listas de equipos de SoFIFA y guarda cada página con **Cmd+S** ("Página web, solo HTML") en la carpeta [sofifa_html/](sofifa_html). Las páginas de selecciones deben llevar `selecciones` en el nombre del archivo.
+1. Abre en el navegador las listas de equipos de SoFIFA de [urls.json](urls.json) (por ejemplo `https://sofifa.com/teams?lg=13` para la Premier League) y guarda cada página con **Cmd+S** ("Página web, solo HTML") en la carpeta [sofifa_html/](sofifa_html). Las páginas de selecciones deben llevar `selecciones` en el nombre del archivo.
+
+   > Usa las páginas `/teams?lg=…`, no las de la liga (`/league/13`): esas muestran la clasificación y no traen ratings. El importador avisa si guardaste una de esas.
 2. Ejecuta:
 
 ```bash
@@ -96,8 +98,10 @@ python importar_sofifa.py --eliminar-ausentes     # quita clubes que ya no está
 
 ```bash
 python actualizar_selecciones.py            # vista previa
-python actualizar_selecciones.py --aplicar  # guarda los cambios
+python actualizar_selecciones.py --aplicar  # guarda los cambios (crea all_random.json.bak)
 ```
+
+> `importar_sofifa.py` también actualiza las selecciones, con su rating de FC 26. Usa solo uno de los dos scripts para las selecciones: cada uno sobrescribe los cambios del otro.
 
 > Si una selección no coincide con el nombre de la FIFA, agrega el alias en `ALIAS_FIFA`.
 
