@@ -46,7 +46,7 @@ Genera dos cosas:
 - `web/escudos/`: cada escudo recortado y centrado, con su `indice.json`.
 - `web/colores.json`: los dos colores principales de cada escudo. Los equipos sin imagen llevan un escudo genérico con sus iniciales pintado con esos colores (o con el color de su liga).
 
-**Los escudos son marcas de cada club**, así que `escudos_originales/` y `web/escudos/` no se versionan y GitHub Pages no los publica. El artefacto de Claude sí los incluye: se suben a mano junto con el resto de `web/`.
+Las dos carpetas (`escudos_originales/` y `web/escudos/`) se versionan, así que GitHub Pages y el artefacto de Claude muestran los escudos reales. Los escudos son marcas de cada club: tenlo en cuenta si compartes el repositorio o la página.
 
 ### Publicación
 
