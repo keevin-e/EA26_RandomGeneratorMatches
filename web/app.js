@@ -82,28 +82,33 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
       <h3 class="equipo">${esc(equipo.nombre)}</h3>
       <div class="liga">${esc(ligaEquipo(equipo.liga))}</div>
       ${estrellas(equipo.estrellas)}
-      <div class="rating"><b>${equipo.rating}</b><small>rating</small></div>
-      <button class="btn cambiar" type="button" data-cambiar="${lado}"><svg class="ic"><use href="#i-refresh"/></svg><span class="txt">Cambiar equipo</span></button>`;
+      <button class="cambiar" type="button" data-cambiar="${lado}"><svg class="ic"><use href="#i-refresh"/></svg><span class="txt">Cambiar equipo</span></button>`;
   }
 
   function renderPartido() {
     const cromos = document.querySelectorAll(".cromo");
     const p = estado.partido;
+    const marcador = $("#marcador");
     if (!p) {
       cromos.forEach((c) => { c.innerHTML = '<p class="vacio">Sin partido</p>'; });
-      $("#diferencia").textContent = "";
+      marcador.hidden = true;
       return;
     }
     const equipos = p.equipos.map((id) => sorteador.ficha(id));
     cromos.forEach((c, lado) => { c.innerHTML = htmlCromo(lado, equipos[lado]); });
 
+    // Marcador: los ratings como si fueran el resultado.
+    marcador.hidden = false;
+    [0, 1].forEach((lado) => {
+      marcador.querySelector(`.m-jug[data-lado="${lado}"]`).textContent = nombreJugador(p.orden[lado]);
+      marcador.querySelector(`.m-num[data-lado="${lado}"]`).textContent = equipos[lado].rating;
+    });
     const dif = Math.abs(equipos[0].rating - equipos[1].rating);
     const max = sorteador.ajustes.maxDiferencia;
     const el = $("#diferencia");
-    el.style.setProperty("--punto", dif <= max ? "var(--acento)" : dif <= max + 3 ? "var(--alerta)" : "var(--negativo)");
-    el.innerHTML = dif <= max
-      ? `Diferencia de rating <b>${dif}</b> de un máximo de ${max}`
-      : `Diferencia de rating <b>${dif}</b>, por encima del máximo de ${max}`;
+    el.dataset.estado = dif <= max ? "ok" : dif <= max + 3 ? "alerta" : "mal";
+    el.innerHTML = `<b>${dif === 0 ? "Mismo rating" : `${dif} ${dif === 1 ? "punto" : "puntos"}`}</b>`
+      + `<span>${dif <= max ? "dentro" : "fuera"} del máximo de ${max}</span>`;
   }
 
   function avisar(texto) {
@@ -191,7 +196,7 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
         const f = sorteador.ficha(pool[Math.floor(Math.random() * pool.length)]);
         c.querySelector(".equipo").textContent = f.nombre;
         c.querySelector(".liga").textContent = ligaEquipo(f.liga);
-        c.querySelector(".rating b").textContent = f.rating;
+        $(`.m-num[data-lado="${c.dataset.lado}"]`).textContent = f.rating;
       });
       if (++vueltas >= 9) {
         clearInterval(tic);
@@ -283,8 +288,10 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
         estado.jugadores[i] = input.value;
         guardar();
         document.querySelectorAll(".cromo").forEach((c, lado) => {
+          if (estado.partido?.orden[lado] !== i) return;
           const el = c.querySelector(".jugador");
-          if (el && estado.partido?.orden[lado] === i) el.textContent = nombreJugador(i);
+          if (el) el.textContent = nombreJugador(i);
+          $(`.m-jug[data-lado="${lado}"]`).textContent = nombreJugador(i);
         });
       });
     });

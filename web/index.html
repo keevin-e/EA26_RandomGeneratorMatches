@@ -6,7 +6,7 @@
 <title>Sorteo FC 26</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -21,48 +21,52 @@
 </svg>
 
 <header class="barra">
-  <div class="marca">Sorteo FC 26</div>
+  <div class="marca"><span>Sorteo</span> FC 26</div>
   <p class="meta" id="conteo" aria-live="polite">Cargando equipos</p>
   <a class="ir-ajustes" href="#ajustes"><svg class="ic"><use href="#i-sliders"/></svg>Ajustes</a>
 </header>
 
-<main class="app">
-  <section class="principal" aria-labelledby="titulo-partido">
+<main>
+  <section class="estadio" aria-labelledby="titulo-partido">
     <h1 id="titulo-partido" class="sr">Partido sorteado</h1>
 
     <div class="cancha" id="cancha">
+      <span class="area izq" aria-hidden="true"></span>
+      <span class="area der" aria-hidden="true"></span>
       <article class="cromo" data-lado="0"></article>
       <div class="centro" aria-hidden="true"><span>vs</span></div>
       <article class="cromo" data-lado="1"></article>
     </div>
 
-    <div class="estado">
+    <div class="marcador" id="marcador" hidden>
+      <span class="m-jug" data-lado="0"></span>
+      <b class="m-num" data-lado="0"></b>
       <p class="diferencia" id="diferencia" aria-live="polite"></p>
-      <p class="aviso" id="aviso" hidden><svg class="ic"><use href="#i-alert"/></svg><span></span></p>
+      <b class="m-num" data-lado="1"></b>
+      <span class="m-jug" data-lado="1"></span>
     </div>
-
-    <div class="acciones">
-      <button class="btn primario" id="sortear" type="button">
-        <svg class="ic"><use href="#i-shuffle"/></svg>Sortear partido<kbd>Espacio</kbd>
-      </button>
-    </div>
-
-    <div class="jugadores" role="group" aria-label="Jugadores">
-      <label class="campo"><span>Jugador 1</span><input id="jugador-1" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
-      <label class="campo"><span>Jugador 2</span><input id="jugador-2" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
-    </div>
-
-    <section class="historial" aria-labelledby="titulo-historial">
-      <div class="cabeza">
-        <h2 id="titulo-historial">Últimos partidos</h2>
-        <button class="enlace" id="borrar-historial" type="button">Borrar</button>
-      </div>
-      <ol id="lista-historial"></ol>
-      <p class="vacio" id="historial-vacio">Los partidos que sortees aparecen aquí</p>
-    </section>
   </section>
 
-  <aside class="ajustes" id="ajustes" aria-labelledby="titulo-ajustes">
+  <section class="mando" aria-label="Sorteo">
+    <label class="campo"><span>Jugador 1</span><input id="jugador-1" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+    <button class="sortear" id="sortear" type="button">
+      <svg class="ic"><use href="#i-shuffle"/></svg>Sortear partido<kbd>Espacio</kbd>
+    </button>
+    <label class="campo"><span>Jugador 2</span><input id="jugador-2" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+    <p class="aviso" id="aviso" hidden><svg class="ic"><use href="#i-alert"/></svg><span></span></p>
+  </section>
+
+  <div class="paneles">
+  <section class="panel historial" aria-labelledby="titulo-historial">
+    <div class="cabeza">
+      <h2 id="titulo-historial">Últimos partidos</h2>
+      <button class="enlace" id="borrar-historial" type="button">Borrar</button>
+    </div>
+    <ol id="lista-historial"></ol>
+    <p class="vacio" id="historial-vacio">Los partidos que sortees aparecen aquí</p>
+  </section>
+
+  <aside class="panel ajustes" id="ajustes" aria-labelledby="titulo-ajustes">
     <div class="cabeza">
       <h2 id="titulo-ajustes">Ajustes</h2>
       <button class="enlace" id="restablecer" type="button"><svg class="ic"><use href="#i-reset"/></svg>Restablecer</button>
@@ -120,6 +124,7 @@
       </div>
     </fieldset>
   </aside>
+  </div>
 </main>
 
 <script type="module" src="app.js"></script>
