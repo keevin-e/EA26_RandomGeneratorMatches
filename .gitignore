@@ -229,3 +229,5 @@ __marimo__/
 web/escudos/
 # Recursos que el navegador guarda junto a las páginas de SoFIFA ("Página web, completa")
 *_files/
+# Escudos guardados de SoFIFA, renombrados por equipo (fuente de scripts/escudos.py)
+escudos_sofifa/
