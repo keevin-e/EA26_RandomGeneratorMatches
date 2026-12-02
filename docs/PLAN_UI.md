@@ -65,11 +65,19 @@ Nombres, ajustes e historial se guardan en `localStorage`, así que se mantienen
 
 **Visual**: tema oscuro con acentos verde césped; tarjetas tipo cromo con las estrellas en dorado y un color distinto para cada jugador (verde y azul, como en la consola). No se usan logos, escudos ni la marca de EA o de los clubes: cada equipo lleva un distintivo con sus iniciales y un color por liga.
 
-## 4. Publicación como artefacto
+## 4. Publicación
 
+### Artefacto de Claude
 - Se publica la carpeta `web/` con `publish_files` (index.html, CSS, JS y JSON). El artefacto nace privado; compartirlo queda a tu criterio.
 - Cada cambio relevante se publica como una versión nueva con etiqueta (`v0.1`, `v0.2`, …), que coincide con el commit.
-- Al actualizar ratings: correr el importador, `scripts/construir_web.py` y volver a publicar `equipos.json`.
+
+### GitHub Pages
+- Un workflow `.github/workflows/pages.yml` publica `web/` en cada push a `main` (sin compilación: sube la carpeta tal cual).
+- El repositorio es `keevin-e/EA26_RandomGeneratorMatches`: el dueño debe activar Pages en *Settings → Pages → Source: GitHub Actions*. La URL quedaría en `https://keevin-e.github.io/EA26_RandomGeneratorMatches/`.
+- Mientras la rama `UI` no se fusione con `main`, Pages no publica nada.
+
+### Al actualizar ratings
+Correr el importador y `scripts/construir_web.py`. Pages se actualiza solo con el push a `main`; el artefacto se republica con `equipos.json`.
 
 ## 5. Fases y commits
 
@@ -79,12 +87,12 @@ Nombres, ajustes e historial se guardan en `localStorage`, así que se mantienen
 | 1 | `sorteo.js` + pruebas con node:test + `construir_web.py` | — |
 | 2 | Interfaz funcional (HTML, CSS y app.js) con todas las opciones del menú | v0.1, primera publicación |
 | 3 | Visual final: animación del sorteo, historial, diseño adaptable a celular | v0.2 |
-| 4 | README actualizado (uso web y cómo republicar) | v0.3 |
+| 4 | Workflow de GitHub Pages y README actualizado (uso web y cómo republicar) | v0.3 |
 
 Cada fase es un commit (o varios pequeños) en la rama `UI`; al terminar se abre un PR hacia `main`.
 
-## 6. Decisiones abiertas
+## 6. Decisiones tomadas
 
-- Dónde vive la página: artefacto de Claude (propuesto) o, además, GitHub Pages.
-- Si la consola se mantiene a largo plazo o se retira cuando la web esté lista.
-- Si el historial y los ajustes se comparten entre dispositivos (requiere almacenamiento del artefacto) o solo se guardan en el navegador (propuesto).
+- **Publicación**: artefacto de Claude y GitHub Pages.
+- **Consola**: se mantiene; `main.py` y su ejecutable siguen funcionando junto a la web.
+- **Datos del usuario**: nombres, ajustes e historial se guardan en el navegador (`localStorage`), por dispositivo.
