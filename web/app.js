@@ -2,6 +2,7 @@
 import {
   Sorteador, SinEquiposError, AJUSTES_INICIALES, ESTRELLAS_DISPONIBLES, SELECCION, separarLiga, nombreVisible,
 } from "./sorteo.js";
+import { disenoEscudo, svgEscudo } from "./escudo.js";
 
 const CLAVE = "fc26-sorteo-v1";
 const JUGADORES_DEFAULT = ["Kevin", "Allan"];
@@ -13,7 +14,6 @@ const COLOR_LIGA = {
 const SIN_INICIAL = new Set(["fc", "cf", "ac", "as", "sc", "ss", "sl", "cd", "rc", "rcd", "ud", "sd", "ca", "ogc",
   "afc", "vfl", "vfb", "tsg", "fsv", "bsc", "de", "del", "la", "of", "and", "&", "1.", "1899", "05", "04", "1846"]);
 const ESTRELLA = "M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z";
-const ESCUDO = "M36 2 68 12v28c0 22-14 36-32 42C18 76 4 62 4 40V12Z";
 const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
 
 const $ = (sel) => document.querySelector(sel);
@@ -55,29 +55,14 @@ const ligaEquipo = (liga) => (liga === SELECCION ? "Selección nacional" : liga)
     return palabras.slice(0, 3).map((p) => p[0]).join("").toUpperCase();
   }
 
-  // Luminancia relativa aproximada de un color #rrggbb, para elegir texto claro u oscuro.
-  function esClaro(hex) {
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6;
-  }
-
   function escudo(equipo) {
     const archivo = escudosLocales[equipo.id];
     if (archivo) {
       return `<img class="escudo" src="escudos/${encodeURIComponent(archivo)}" alt="" width="72" height="84" decoding="async">`;
     }
-    // Sin escudo guardado: escudo genérico con los colores del club, o el color de su liga.
-    const propios = coloresEquipos[equipo.id] || [];
-    const valido = (c) => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
-    const fondo = valido(propios[0]) ? propios[0] : COLOR_LIGA[equipo.liga] || "#5e6b80";
-    const borde = valido(propios[1]) ? propios[1] : "#ffffff";
-    const tinta = esClaro(fondo) ? "#111827" : "#ffffff";
-    return `<svg class="escudo" viewBox="0 0 72 84" aria-hidden="true">
-      <path d="${ESCUDO}" fill="${fondo}"/>
-      <path d="M36 2 68 12v28c0 22-14 36-32 42Z" fill="#000" opacity="0.14"/>
-      <path d="${ESCUDO}" fill="none" stroke="${borde}" stroke-opacity="${valido(propios[1]) ? 0.9 : 0.22}" stroke-width="${valido(propios[1]) ? 3 : 1.5}" transform="translate(36 42) scale(0.86) translate(-36 -42)"/>
-      <text x="36" y="49" text-anchor="middle" fill="${tinta}">${esc(iniciales(equipo))}</text>
-    </svg>`;
+    // Sin imagen: selecciones con su bandera; clubes con un diseño propio y sus colores o los de su liga.
+    const diseno = disenoEscudo(equipo, coloresEquipos[equipo.id], COLOR_LIGA[equipo.liga] || "#5e6b80");
+    return svgEscudo(diseno, esc(iniciales(equipo)));
   }
 
   function estrellas(valor) {
